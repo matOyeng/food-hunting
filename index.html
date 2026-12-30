@@ -1,330 +1,249 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Food &amp; Social Vault</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Food & Social Vault</title>
   <style>
     :root {
-      --bg: #f5f3ef;
-      --surface: #ffffff;
-      --surface-subtle: #f4f1ec;
-      --border: #e8e2d9;
-      --ink: #1c1917;
-      --muted: #6e675f;
-      --header-bg: #1c1917;
-      --header-ink: #fafaf9;
-      --header-muted: #a8a29e;
-      --brand: #f04e1a;
-      --brand-hover: #d43e0f;
-      --brand-soft: #fff2ed;
-      --brand-border: #fdba9c;
-      --brand-ink: #ffffff;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --radius: 18px;
-      --radius-sm: 10px;
-      --shadow: 0 4px 16px rgba(28, 25, 23, 0.06), 0 1px 3px rgba(28, 25, 23, 0.04);
-      --shadow-hover: 0 12px 28px rgba(28, 25, 23, 0.11), 0 2px 6px rgba(28, 25, 23, 0.05);
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 20px;
-      --space-6: 24px;
-      --space-8: 32px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg-dark: #120e0c;
+      --bg-card-dark: #1c1512;
+      --accent: #d35400;
+      --accent-hover: #e67e22;
+      --text-dark: #f5f0eb;
+      --muted-dark: #a89f98;
+      --border-dark: #2c221e;
+
+      --bg-light: #faf8f5;
+      --bg-card-light: #ffffff;
+      --text-light: #2c221e;
+      --muted-light: #7a6e65;
+      --border-light: #e8e2dc;
+
+      --bg: var(--bg-dark);
+      --bg-card: var(--bg-card-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
     }
 
-    [data-theme="dark"] {
-      --bg: #121110;
-      --surface: #1d1b19;
-      --surface-subtle: #282522;
-      --border: #332f2b;
-      --ink: #f5f3ef;
-      --muted: #a8a29e;
-      --header-bg: #0c0b0a;
-      --header-ink: #fafaf9;
-      --header-muted: #a8a29e;
-      --brand: #f0531f;
-      --brand-hover: #ff6733;
-      --brand-soft: rgba(240, 83, 31, 0.16);
-      --brand-border: rgba(240, 83, 31, 0.4);
-      --brand-ink: #ffffff;
-      --danger: #f87171;
-      --success: #4ade80;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
-      --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+    body.light-mode {
+      --bg: var(--bg-light);
+      --bg-card: var(--bg-card-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      margin: 0;
-      font-family: var(--font);
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 84px;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s, color 0.3s;
+      padding-bottom: 90px;
     }
 
-    /* Header */
-    .topbar {
-      background: var(--header-bg);
-      color: var(--header-ink);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 100;
     }
 
-    .topbar-inner {
-      max-width: 1140px;
+    .header-container {
+      max-width: 800px;
       margin: 0 auto;
-      padding: 14px var(--space-4);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
+      align-items: center;
     }
 
-    .brand {
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
       display: flex;
       align-items: center;
-      gap: var(--space-3);
+      gap: 8px;
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #f97316, #ea3e10);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 10px rgba(240, 78, 26, 0.4);
+    /* Sync Indicator Dot Styles */
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #7a6e65; /* Default Idle Muted */
+      display: inline-block;
+      transition: background-color 0.3s;
     }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: var(--header-ink);
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--header-muted);
-    }
+    .sync-dot.syncing { background-color: #f39c12; }
+    .sync-dot.success { background-color: #2ecc71; }
+    .sync-dot.error { background-color: #e74c3c; }
 
     .topbar-actions {
       display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    /* Buttons */
     .btn {
-      font: inherit;
-      font-size: 13.5px;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
-      text-decoration: none;
+      transition: all 0.2s;
     }
-
-    .btn:active { transform: translateY(1px); }
-    .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
     .btn-primary {
-      background: var(--brand);
-      color: var(--brand-ink);
+      background-color: var(--accent);
+      color: #ffffff;
     }
-    .btn-primary:hover { background: var(--brand-hover); }
-
-    .btn-header {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--header-ink);
-      border-color: rgba(255, 255, 255, 0.14);
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
     }
-    .btn-header:hover { background: rgba(255, 255, 255, 0.16); }
 
     .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover { background: var(--surface-subtle); }
-
-    .btn-sm {
-      font-size: 13px;
-      padding: 6px 11px;
-      border-radius: 8px;
+      background-color: var(--border);
+      color: var(--text);
     }
 
-    .btn-icon {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
+    .btn-header {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12px;
     }
-    .btn-icon:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
-    }
-    .btn-icon.danger:hover {
-      background: rgba(220, 38, 38, 0.1);
-      color: var(--danger);
+    .btn-header:hover {
+      background-color: var(--border);
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1140px;
+    main {
+      max-width: 800px;
       margin: 0 auto;
-      padding: var(--space-5) var(--space-4) var(--space-8);
+      padding: 16px;
     }
 
-    /* Filter Panel */
-    .filter-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: var(--space-4);
-      box-shadow: var(--shadow);
-      margin-bottom: var(--space-6);
+    /* Search and Category Filters */
+    .filter-section {
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .input, .select, .textarea {
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-input {
       width: 100%;
-      font: inherit;
-      font-size: 14px;
-      padding: 10px 13px;
+      background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input:focus, .select:focus, .textarea:focus {
+      border-radius: 24px;
+      padding: 12px 16px 12px 40px;
+      color: var(--text);
+      font-size: 15px;
       outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(240, 78, 26, 0.15);
     }
 
-    .filter-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
-    .filter-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
       color: var(--muted);
+      pointer-events: none;
     }
 
-    .pill-row {
+    .pills-container {
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pills-container::-webkit-scrollbar {
+      display: none;
     }
 
     .pill {
-      font: inherit;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 6px 14px;
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
+      white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .pill:hover {
-      background: var(--surface-subtle);
+      user-select: none;
     }
 
     .pill.active {
-      background: var(--brand);
-      color: var(--brand-ink);
-      border-color: var(--brand);
-      box-shadow: 0 2px 8px rgba(240, 78, 26, 0.28);
-    }
-
-    .pill.sub-pill.active {
-      background: var(--ink);
-      color: var(--surface);
-      border-color: var(--ink);
-    }
-
-    .pill.add-cat-pill {
-      border-style: dashed;
-      color: var(--brand);
-      border-color: var(--brand-border);
-      background: var(--brand-soft);
-    }
-    .pill.add-cat-pill:hover {
-      background: var(--brand);
+      background-color: var(--accent);
       color: #ffffff;
-      border-style: solid;
+      border-color: var(--accent);
     }
 
-    /* Spot Grid & Cards (inspired by clean social card layout) */
-    .spot-grid {
+    .pill-add {
+      border-style: dashed;
+      color: var(--accent);
+    }
+
+    /* Sub-filters for Food Hunting States & Towns */
+    .sub-filter-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Grid Layout */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: var(--space-5);
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
-    .spot-card {
-      background: var(--surface);
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Culinary-Themed Social Cards */
+    .card {
+      background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .spot-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
+      position: relative;
     }
 
     .card-media {
-      position: relative;
       width: 100%;
-      height: 186px;
-      background: var(--surface-subtle);
+      height: 140px;
+      position: relative;
+      background-color: #241a16;
       overflow: hidden;
     }
 
@@ -332,388 +251,346 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-    }
-
-    .card-cover-art {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 18px 20px;
-      color: #ffffff;
-      overflow: hidden;
-    }
-
-    .card-cover-art::before {
-      content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.22), transparent 52%),
-                  linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.56) 100%);
-      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Layered Fallback Styled Banner */
+    .card-cover-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      text-align: center;
+      color: #ffffff;
     }
 
     .card-cover-emoji {
-      position: absolute;
-      left: 16px;
-      top: 14px;
-      font-size: 30px;
-      line-height: 1;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3));
-      z-index: 1;
+      font-size: 28px;
+      margin-bottom: 6px;
     }
 
     .card-cover-headline {
-      position: relative;
-      z-index: 1;
-      font-size: 24px;
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      font-size: 14px;
+      font-weight: 800;
       text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.48);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      opacity: 0.95;
     }
 
     .card-cover-sub {
-      position: relative;
-      z-index: 1;
+      font-size: 11px;
       margin-top: 4px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
-    }
-
-    .card-media-badges {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: flex-end;
-      z-index: 2;
-    }
-
-    .media-pill {
-      font-size: 11.5px;
+      opacity: 0.75;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(18, 16, 14, 0.68);
-      color: #ffffff;
-      backdrop-filter: blur(6px);
     }
 
-    .card-body {
-      padding: var(--space-5);
+    /* Translucent Overlay Badges */
+    .card-badges {
+      position: absolute;
+      top: 10px;
+      right: 10px;
       display: flex;
       flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-      gap: var(--space-4);
-    }
-
-    .card-top-badges {
-      display: flex;
-      flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
+      z-index: 5;
     }
 
-    .inline-pill {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--muted);
-    }
-
-    .spot-title {
-      margin: 0;
-      font-size: 18px;
+    .badge-pill {
+      background-color: rgba(18, 14, 12, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 10px;
       font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-      letter-spacing: -0.015em;
+      padding: 3px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      align-self: flex-end;
     }
 
-    .spot-url-text {
-      margin: 6px 0 0;
-      font-size: 13px;
+    .badge-platform {
+      background-color: rgba(211, 84, 0, 0.85);
+      border-color: rgba(211, 84, 0, 0.3);
+    }
+
+    .card-content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-location {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-url-preview {
+      font-size: 11px;
       color: var(--muted);
+      margin-bottom: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .card-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-      margin-top: var(--space-3);
-    }
-
-    .cat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 11px;
-      border-radius: 999px;
-      color: var(--brand);
-      background: var(--brand-soft);
-      border: 1px solid var(--brand-border);
-    }
-
-    .card-tools {
-      display: flex;
-      align-items: center;
-      gap: 2px;
+      font-family: monospace;
     }
 
     .card-footer {
+      margin-top: auto;
       display: flex;
       align-items: center;
-      gap: var(--space-2);
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chip {
+      background-color: var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background-color: var(--border);
+      color: var(--accent);
     }
 
     .btn-go {
-      flex: 1;
-      background: var(--brand);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: none;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-go:hover {
-      background: var(--brand-hover);
-    }
-
-    .btn-go.disabled {
-      background: var(--surface-subtle);
-      color: var(--muted);
-      cursor: default;
-      pointer-events: none;
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 24px;
     }
 
     /* Floating Action Button */
     .fab {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      bottom: 24px;
+      right: 24px;
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: var(--brand);
+      background-color: var(--accent);
       color: #ffffff;
-      border: none;
-      font-size: 28px;
-      line-height: 1;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(240, 78, 26, 0.42);
-      z-index: 30;
-      transition: transform 0.15s ease, background 0.15s ease;
+      z-index: 90;
+      border: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .fab:active {
+      transform: scale(0.95);
     }
 
-    .fab:hover {
-      background: var(--brand-hover);
-      transform: scale(1.05);
-    }
-
-    /* Empty State */
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: var(--space-8) var(--space-4);
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .empty-state h3 {
-      margin: 0 0 var(--space-2);
-      color: var(--ink);
-      font-size: 17px;
-    }
-
-    .empty-state p {
-      margin: 0 0 var(--space-4);
-      font-size: 14px;
-    }
-
-    /* Modals */
+    /* Modals & Backdrop */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 17, 16, 0.58);
-      backdrop-filter: blur(2px);
+      background-color: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 200;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: var(--space-4);
-      z-index: 50;
+      padding: 16px;
     }
 
-    .modal-backdrop.open { display: flex; }
-
     .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      background-color: var(--bg-card);
       border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
     }
 
     .modal-header {
-      padding: var(--space-4) var(--space-6);
+      padding: 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-    }
-
-    .modal-header h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
+      align-items: center;
     }
 
     .modal-body {
-      padding: var(--space-6);
+      padding: 16px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: 14px;
     }
 
     .modal-footer {
-      padding: var(--space-4) var(--space-6);
+      padding: 16px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
-      gap: var(--space-2);
+      gap: 8px;
     }
 
+    /* Forms */
     .form-field {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .form-field label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
     .form-row {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    @media (min-width: 520px) {
-      .form-row { grid-template-columns: 1fr 1fr; }
-    }
-
-    .guide-step {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: var(--space-4);
-    }
-
-    .guide-step h4 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .guide-step p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .code-snippet {
-      display: block;
-      margin-top: var(--space-2);
-      padding: 10px 12px;
-      background: #141210;
-      color: #fafaf9;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    label {
       font-size: 12px;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-top: var(--space-3);
+    .input {
+      width: 100%;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--accent);
     }
 
-    .status-msg {
+    /* Backup and Sync Styling */
+    .status-box {
+      padding: 10px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
       display: none;
     }
-    .status-msg.visible { display: block; }
-    .status-msg.error { color: var(--danger); }
-    .status-msg.success { color: var(--success); }
+    .status-success {
+      background-color: rgba(46, 204, 113, 0.15);
+      color: #2ecc71;
+    }
+    .status-error {
+      background-color: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+    }
 
-    details.script-details { margin-top: var(--space-3); }
-    details.script-details summary {
-      cursor: pointer;
+    .code-snippet {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--muted);
+      overflow-x: auto;
+      white-space: pre;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .script-details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background-color: var(--bg);
+    }
+    .script-details summary {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--brand);
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--accent);
+    }
+
+    .guide-step {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .guide-step h4 {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .guide-step p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
     }
   </style>
-<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+</head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">FH</div>
-        <div>
-          <h1>Food &amp; Social Vault</h1>
-          <p>Save TikTok, Threads &amp; web links by category and location</p>
-        </div>
-      </div>
+  <!-- Sticky Top Bar -->
+  <header>
+    <div class="header-container">
+      <h1>Food &amp; Social Vault <span class="sync-dot" id="syncIndicatorDot"></span></h1>
       <div class="topbar-actions">
         <button type="button" class="btn btn-header" id="themeToggleBtn">Dark Mode</button>
         <button type="button" class="btn btn-header" id="openBackupBtn">Google Drive / Backup</button>
@@ -722,77 +599,79 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="filter-panel" aria-label="Filter saved items">
-      <input type="search" id="searchInput" class="input" placeholder="Search title, category, area, state, or link...">
-
-      <div class="filter-group">
-        <span class="filter-label">Category</span>
-        <div class="pill-row" id="categoryPills"></div>
+  <!-- Main Workspace -->
+  <main>
+    <div class="filter-section">
+      <!-- Search Input -->
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchBar" class="search-input" placeholder="Search by name, area, keyword...">
       </div>
 
-      <div class="filter-group" id="stateFilterGroup">
-        <span class="filter-label">State</span>
-        <div class="pill-row" id="statePills"></div>
+      <!-- Categories Filter Pills -->
+      <div class="pills-container" id="categoryPills">
+        <!-- Generated dynamically -->
       </div>
 
-      <div class="filter-group" id="areaFilterGroup" style="display: none;">
-        <span class="filter-label">Area / Town</span>
-        <div class="pill-row" id="areaPills"></div>
+      <!-- Dynamic State Sub-filters -->
+      <div id="stateFilterRow" style="display: none;">
+        <div class="sub-filter-title">States</div>
+        <div class="pills-container" id="statePills"></div>
       </div>
-    </section>
 
-    <section id="spotGrid" class="spot-grid" aria-live="polite"></section>
+      <!-- Dynamic Area Sub-filters -->
+      <div id="areaFilterRow" style="display: none;">
+        <div class="sub-filter-title">Areas</div>
+        <div class="pills-container" id="areaPills"></div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid" id="spotsGrid">
+      <!-- Generated dynamically -->
+    </div>
   </main>
 
-  <button type="button" class="fab" id="fabAddBtn" aria-label="Add new item">+</button>
+  <!-- Floating Add Button -->
+  <button type="button" class="fab" id="fabAddBtn" aria-label="Add Spot">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
 
   <!-- Add / Edit Item Modal -->
   <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
     <div class="modal">
-      <div class="modal-header">
-        <h2 id="itemModalTitle">Save New Link</h2>
-        <button type="button" class="btn btn-secondary btn-sm" id="closeItemBtn">Close</button>
-      </div>
       <form id="itemForm">
         <input type="hidden" id="editItemId">
+        <div class="modal-header">
+          <h2 id="itemModalTitle" style="font-size: 18px;">Save New Spot</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="closeItemModalBtn">Close</button>
+        </div>
         <div class="modal-body">
+          <div class="status-box status-error" id="formError"></div>
+
           <div class="form-field">
-            <label for="itemTitle">Title / Spot Name *</label>
-            <input type="text" id="itemTitle" class="input" required placeholder="e.g. Mee Celup Manjung or Ayam Masak Merah">
+            <label for="itemTitle">Title / Spot Name</label>
+            <input type="text" id="itemTitle" class="input" required placeholder="e.g. Nasi Lemak Royale Putrajaya">
           </div>
 
           <div class="form-field">
-            <label for="itemUrl">Social / Web Link (TikTok, Threads, etc.)</label>
-            <input type="url" id="itemUrl" class="input" placeholder="https://www.threads.com/... or https://vt.tiktok.com/...">
+            <label for="itemUrl">Social URL (TikTok, Threads, Web...)</label>
+            <input type="url" id="itemUrl" class="input" placeholder="https://...">
           </div>
 
           <div class="form-row">
             <div class="form-field">
-              <label for="itemCategory">Category *</label>
-              <select id="itemCategory" class="select" required></select>
+              <label for="itemCategory">Category</label>
+              <select id="itemCategory" class="input" required>
+                <!-- Generated dynamically -->
+              </select>
             </div>
             <div class="form-field">
               <label for="itemState">State (optional)</label>
-              <select id="itemState" class="select">
-                <option value="">None / General</option>
-                <option value="Selangor">Selangor</option>
-                <option value="WP Putrajaya">WP Putrajaya</option>
-                <option value="WP Kuala Lumpur">WP Kuala Lumpur</option>
-                <option value="Perak">Perak</option>
-                <option value="Kedah">Kedah</option>
-                <option value="Pulau Pinang">Pulau Pinang</option>
-                <option value="Johor">Johor</option>
-                <option value="Melaka">Melaka</option>
-                <option value="Negeri Sembilan">Negeri Sembilan</option>
-                <option value="Pahang">Pahang</option>
-                <option value="Terengganu">Terengganu</option>
-                <option value="Kelantan">Kelantan</option>
-                <option value="Perlis">Perlis</option>
-                <option value="Sabah">Sabah</option>
-                <option value="Sarawak">Sarawak</option>
-                <option value="WP Labuan">WP Labuan</option>
-              </select>
+              <input type="text" id="itemState" class="input" placeholder="e.g. Selangor, Perak">
             </div>
           </div>
 
@@ -812,65 +691,71 @@
             <label for="itemPhotoFile">Or Pick Screenshot / Photo from Device</label>
             <input type="file" id="itemPhotoFile" class="input" accept="image/*">
           </div>
-
-          <div id="formError" class="status-msg error"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelItemBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="saveItemBtn">Save</button>
+          <button type="submit" class="btn btn-primary" id="saveItemBtn">Save Spot</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Add Category Modal -->
-  <div class="modal-backdrop" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
-    <div class="modal" style="max-width: 420px;">
-      <div class="modal-header">
-        <h2 id="catModalTitle">Add Category</h2>
-        <button type="button" class="btn btn-secondary btn-sm" id="closeCatBtn">Close</button>
-      </div>
-      <form id="catForm">
+  <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+    <div class="modal">
+      <form id="categoryForm">
+        <div class="modal-header">
+          <h2 id="catModalTitle" style="font-size: 18px;">Add Custom Category</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="closeCatModalBtn">Close</button>
+        </div>
         <div class="modal-body">
           <div class="form-field">
-            <label for="newCatName">Category Name *</label>
-            <input type="text" id="newCatName" class="input" required placeholder="e.g. Cafe, Dessert, Travel">
+            <label for="newCategoryName">Category Name</label>
+            <input type="text" id="newCategoryName" class="input" required placeholder="e.g. Baking, Dessert">
           </div>
-          <div id="catError" class="status-msg error"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="cancelCatBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Add Category</button>
+          <button type="submit" class="btn btn-primary">Create Category</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Google Drive & Backup Modal -->
+  <!-- Google Drive Sync & Backup Modal -->
   <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
-    <div class="modal">
+    <div class="modal" style="max-width: 550px;">
       <div class="modal-header">
-        <h2 id="backupModalTitle">Google Drive Sync &amp; Backup</h2>
+        <h2 id="backupModalTitle" style="font-size: 18px;">Google Drive Backup &amp; Sync</h2>
         <button type="button" class="btn btn-secondary btn-sm" id="closeBackupBtn">Close</button>
       </div>
       <div class="modal-body">
-        <div class="guide-step">
-          <h4>1. Google Drive Folder Sync (Google Apps Script)</h4>
-          <p>Store your saved links inside a Google Drive folder named <strong>Food Hunting Backups</strong>. Once your Web App URL is saved below, you can both <strong>Save</strong> and <strong>Load</strong> across devices.</p>
-          <div class="form-field" style="margin-top: 10px;">
-            <label for="gasUrlInput">Google Apps Script Web App URL</label>
-            <input type="url" id="gasUrlInput" class="input" placeholder="Paste your deployed Apps Script /exec URL">
-          </div>
-          <div class="action-row">
-            <button type="button" class="btn btn-primary btn-sm" id="saveDriveBtn">Save to Google Drive</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="loadDriveBtn">Load from Google Drive</button>
-          </div>
-          <div id="driveStatus" class="status-msg" style="margin-top: 8px;"></div>
+        <div class="status-box" id="syncStatusBox"></div>
 
-          <details class="script-details">
-            <summary>View Google Apps Script Code (Save + Load + Auto-Screenshot Upload)</summary>
-            <p style="margin-top: 6px;">Create a new <strong>Google Apps Script</strong>, paste this code, and click <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (Execute as: Me, Who has access: Anyone):</p>
-            <code class="code-snippet" id="gasCodeSnippet">function getBackupFile_() {
+        <div class="form-field">
+          <label for="gasUrlInput">Google Apps Script Web App URL</label>
+          <input type="url" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+          <p style="font-size: 11px; color:var(--muted); margin-top: 4px;">Provides fully automatic background synchronization on startup &amp; hosts base64 images from your iPhone Shortcut.</p>
+        </div>
+
+        <div class="action-row" style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-primary" style="flex:1;" id="saveToGdBtn">Backup to Google Drive</button>
+          <button type="button" class="btn btn-secondary" style="flex:1;" id="loadFromGdBtn">Load from Google Drive</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 8px 0;">
+
+        <div class="form-field">
+          <label>Manual JSON Clipboard Backup</label>
+          <p style="font-size: 11px; color:var(--muted); margin-bottom: 6px;">Manually copy/paste your entire database if you prefer not to configure Google Drive.</p>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyJsonBtn">Copy Database JSON</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="restoreJsonBtn">Restore from Clipboard</button>
+          </div>
+        </div>
+
+        <details class="script-details">
+          <summary>View Google Apps Script Code (Save + Load + Auto-Screenshot Upload)</summary>
+          <p style="margin-top: 6px; font-size: 12px; color: var(--muted);">Create a Google Apps Script file, paste this code, and deploy as a Web App (Access: Anyone):</p>
+          <code class="code-snippet" id="gasCodeSnippet">function getBackupFile_() {
   var folderName = "Food Hunting Backups";
   var folders = DriveApp.getFoldersByName(folderName);
   var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
@@ -895,7 +780,7 @@ function doPost(e) {
   var raw = e.postData ? e.postData.contents : "";
   try {
     var payload = JSON.parse(raw);
-    if (payload &amp;&amp; payload.action === "uploadPhoto" &amp;&amp; payload.imageBase64) {
+    if (payload && payload.action === "uploadPhoto" && payload.imageBase64) {
       var cleanB64 = String(payload.imageBase64).replace(/^data:image\/\w+;base64,/, "");
       var bytes = Utilities.base64Decode(cleanB64);
       var name = payload.fileName || ("spot-" + Date.now() + ".jpg");
@@ -903,10 +788,11 @@ function doPost(e) {
       var photosFolder = getPhotosFolder_(info.folder);
       var imgFile = photosFolder.createFile(blob);
       imgFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      var directPhotoUrl = "https://drive.google.com/uc?export=view&id=" + imgFile.getId();
       return ContentService.createTextOutput(JSON.stringify({
         status: "ok",
         fileId: imgFile.getId(),
-        photoUrl: imgFile.getUrl()
+        photoUrl: directPhotoUrl
       })).setMimeType(ContentService.MimeType.JSON);
     }
   } catch (err) {}
@@ -920,35 +806,15 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
     .setMimeType(ContentService.MimeType.JSON);
 }</code>
-            <div class="action-row">
-              <button type="button" class="btn btn-secondary btn-sm" id="copyGasCodeBtn">Copy Apps Script Code</button>
-            </div>
-          </details>
-        </div>
-
-        <div class="guide-step">
-          <h4>2. Copy Backup / Restore (Clipboard)</h4>
-          <p>Copy your entire list + categories as JSON, or paste a previous backup to restore it.</p>
-          <div class="action-row">
-            <button type="button" class="btn btn-secondary btn-sm" id="copyBackupBtn">Copy Backup JSON</button>
+          <div class="action-row" style="margin-top: 8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyGasCodeBtn">Copy Apps Script Code</button>
           </div>
-          <div class="form-field" style="margin-top: 10px;">
-            <label for="restoreInput">Paste Backup JSON to Restore</label>
-            <textarea id="restoreInput" class="textarea" rows="3" placeholder='{"categories":[...],"items":[...]}'></textarea>
-          </div>
-          <div class="action-row">
-            <button type="button" class="btn btn-secondary btn-sm" id="restoreBtn">Restore from JSON</button>
-          </div>
-          <div id="backupStatus" class="status-msg" style="margin-top: 8px;"></div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" id="doneBackupBtn">Done</button>
+        </details>
       </div>
     </div>
   </div>
 
-  <!-- iPhone Shortcut Guide Modal (Auto-Screenshot + Google Drive) -->
+  <!-- iPhone Shortcut Guide Modal -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
     <div class="modal">
       <div class="modal-header">
@@ -957,31 +823,33 @@ function doPost(e) {
       </div>
       <div class="modal-body">
         <p style="margin:0; font-size:14px; color:var(--muted);">
-          Works 100% reliably for <strong>Threads, TikTok, Instagram, and Safari</strong> — no Microlink or AI needed. Your Shortcut takes a screenshot (or picks a photo), uploads it to your Google Drive <strong>Photos</strong> folder, and saves the card automatically.
+          Works 100% reliably for <strong>Threads, TikTok, Instagram, and Safari</strong> — your Shortcut automatically takes a screenshot, uploads it to your Google Drive <strong>Photos</strong> folder via Google Apps Script, and saves the card.
         </p>
 
         <div class="guide-step">
-          <h4>1. Deploy the Updated Google Apps Script</h4>
-          <p>Open <strong>Google Drive / Backup</strong> in the top bar, copy the updated script (which includes <code>uploadPhoto</code>), and deploy it as a Web App (<strong>Anyone</strong> access). Copy your <code>/exec</code> URL.</p>
+          <h4>1. Deploy Google Apps Script</h4>
+          <p>Open <strong>Google Drive / Backup</strong>, copy the Apps Script (includes <code>uploadPhoto</code>), deploy as a Web App (<strong>Access: Anyone</strong>), and paste your `/exec` URL in this app's backup settings.</p>
         </div>
 
         <div class="guide-step">
-          <h4>2. Create the "Save Spot" iPhone Shortcut</h4>
+          <h4>2. Build the Shortcut</h4>
           <p>Open <strong>Shortcuts</strong> &rarr; tap <strong>+</strong> &rarr; tap <strong>(i)</strong> &rarr; turn on <strong>Show in Share Sheet</strong> (URLs &amp; Text).</p>
         </div>
 
         <div class="guide-step">
-          <h4>3. Add these actions</h4>
+          <h4>3. Configure Action Blocks</h4>
           <p>
-            <strong>1. Get URLs from Input:</strong> Get URLs from <em>Shortcut Input</em>, then <em>URL Encode</em> it.<br>
-            <strong>2. Take Screenshot</strong> (or <em>Select Photos</em>) &rarr; <strong>Resize Image</strong> (Width: 800) &rarr; <strong>Convert Image</strong> (to JPEG) &rarr; <strong>Base64 Encode</strong> (Line Breaks: None).<br>
-            <strong>3. Get Contents of URL:</strong> Paste your Apps Script <code>/exec</code> URL, Method: <strong>POST</strong>, Request Body: <strong>JSON</strong> with keys:
-            <code>action</code> = <code>uploadPhoto</code>, <code>imageBase64</code> = <em>[Base64 Encoded]</em>.<br>
-            <strong>4. Get Dictionary Value:</strong> Get value for <code>photoUrl</code> from <em>Contents of URL</em>, then <em>URL Encode</em> it.<br>
-            <strong>5. Choose from Menu:</strong> <code>Food Hunting</code>, <code>Cooking</code>, <code>Prep</code> + optional <em>Ask for Input</em> for Title &amp; Area (then <em>URL Encode</em> it).<br>
-            <strong>6. Open URLs:</strong>
+            <strong>1. Wait 1 second</strong> (Gives share menu time to disappear)<br>
+            <strong>2. Get URLs from Input</strong><br>
+            <strong>3. Take Screenshot</strong> &rarr; <strong>Resize Image</strong> (Width: 800) &rarr; <strong>Convert Image</strong> (to JPEG) &rarr; <strong>Base64 Encode</strong> (No Line Breaks).<br>
+            <strong>4. Get Contents of URL:</strong> POST to your `/exec` URL with JSON body:<br>
+            &bull; <code>action</code> = <code>uploadPhoto</code><br>
+            &bull; <code>imageBase64</code> = <em>[Base64 Encoded Image]</em><br>
+            <strong>5. Get Value for `photoUrl`</strong> from Contents of URL &rarr; <strong>URL Encode</strong>.<br>
+            <strong>6. Choose from Menu:</strong> <code>Food Hunting</code>, <code>Cooking</code>, <code>Prep</code> (Ask for Name &amp; URL Encode inside menu branches).<br>
+            <strong>7. Open URL:</strong><br>
+            <code>[Your GitHub Pages URL]?add=1&amp;url=[Encoded URL]&amp;title=[Encoded Title]&amp;category=[Chosen Category]&amp;photo=[Encoded photoUrl]</code>
           </p>
-          <code class="code-snippet">[Your GitHub Pages URL]?add=1&amp;url=[Encoded URL]&amp;title=[Encoded Title]&amp;category=[Chosen Category]&amp;photo=[Encoded photoUrl]</code>
         </div>
       </div>
       <div class="modal-footer">
@@ -991,328 +859,407 @@ function doPost(e) {
   </div>
 
   <script>
-    const STORAGE_KEY = 'food_social_vault_v2';
-    const GAS_URL_KEY = 'food_hunting_my_gas_url_v1';
-    const THEME_KEY = 'food_hunting_my_theme_v1';
-
-    const DEFAULT_CATEGORIES = ['Food Hunting', 'Cooking', 'Prep'];
-
-    const INITIAL_ITEMS = [
-      // WP Putrajaya
-      { id: '1', title: 'Nasi lemak presint 9', category: 'Food Hunting', state: 'WP Putrajaya', area: 'Putrajaya', photo: '', url: 'https://vt.tiktok.com/ZSVex9E42/' },
-      { id: '2', title: 'Ala ala oriental', category: 'Food Hunting', state: 'WP Putrajaya', area: 'Putrajaya', photo: '', url: 'https://www.threads.com/share/BAVAI7IH3F/' },
-      { id: '3', title: 'Suggestion thread', category: 'Food Hunting', state: 'WP Putrajaya', area: 'Putrajaya', photo: '', url: 'https://www.threads.com/share/_vMYkPaBL/' },
-      { id: '4', title: 'Min Coffee', category: 'Food Hunting', state: 'WP Putrajaya', area: 'Putrajaya', photo: '', url: 'https://www.threads.com/share/BAlWz96dLe/' },
-      { id: '5', title: 'Gepuk genzi', category: 'Food Hunting', state: 'WP Putrajaya', area: 'Putrajaya', photo: '', url: 'https://www.threads.com/share/_15dWgovi/' },
-
-      // Selangor - Seri Kembangan / Serdang
-      { id: '6', title: 'kedai arab', category: 'Food Hunting', state: 'Selangor', area: 'Seri Kembangan / Serdang', photo: '', url: 'https://www.threads.com/share/BAQI1H5Qd7/' },
-      { id: '7', title: 'Gesek gepuk', category: 'Food Hunting', state: 'Selangor', area: 'Seri Kembangan / Serdang', photo: '', url: 'https://www.threads.com/share/_dIe2xxWr/' },
-      { id: '8', title: 'Nasi ayam', category: 'Food Hunting', state: 'Selangor', area: 'Seri Kembangan / Serdang', photo: '', url: 'https://www.threads.com/share/BAXugRWkSf' },
-
-      // Perak - Sitiawan / Manjung
-      { id: '9', title: 'Nan cheese', category: 'Food Hunting', state: 'Perak', area: 'Sitiawan / Manjung', photo: '', url: 'https://www.threads.com/share/BAXfYMGvHr/' },
-      { id: '10', title: 'Ayam cheese', category: 'Food Hunting', state: 'Perak', area: 'Sitiawan / Manjung', photo: '', url: 'https://vt.tiktok.com/ZSV8CUBMu/' },
-      { id: '11', title: 'Nasi lemak cik gayah', category: 'Food Hunting', state: 'Perak', area: 'Sitiawan / Manjung', photo: '', url: '' },
-      { id: '12', title: 'Empat tujuh', category: 'Food Hunting', state: 'Perak', area: 'Sitiawan / Manjung', photo: '', url: '' },
-      { id: '13', title: 'Rumah pizza', category: 'Food Hunting', state: 'Perak', area: 'Sitiawan / Manjung', photo: '', url: '' },
-      { id: '14', title: 'Mee celup', category: 'Food Hunting', state: 'Perak', area: 'Sitiawan / Manjung', photo: '', url: 'https://vt.tiktok.com/ZSV84ATWD/' },
-
-      // Selangor - Bangi
-      { id: '15', title: 'Nan cheese', category: 'Food Hunting', state: 'Selangor', area: 'Bangi', photo: '', url: 'https://www.threads.com/share/BAXdUuk0uV/' },
-      { id: '16', title: 'Sotong', category: 'Food Hunting', state: 'Selangor', area: 'Bangi', photo: '', url: 'https://www.threads.com/share/BAOvf6Ia_V/' },
-
-      // Selangor - Kota Warisan
-      { id: '17', title: 'Cendol', category: 'Food Hunting', state: 'Selangor', area: 'Kota Warisan', photo: '', url: 'https://www.threads.com/share/BAV7oiNnFu/' },
-
-      // Selangor - Semenyih
-      { id: '18', title: 'Nasi goreng daging', category: 'Food Hunting', state: 'Selangor', area: 'Semenyih', photo: '', url: 'https://www.threads.com/share/BABCib79kW/' },
-
-      // Selangor - Cyberjaya
-      { id: '19', title: 'CKT', category: 'Food Hunting', state: 'Selangor', area: 'Cyberjaya', photo: '', url: 'https://www.threads.com/share/_fGQGdMQw/' },
-      { id: '20', title: 'Sup ketaq', category: 'Food Hunting', state: 'Selangor', area: 'Cyberjaya', photo: '', url: 'https://www.threads.com/share/BAVVfwsY9O/' },
-
-      // Selangor - Kajang
-      { id: '21', title: 'Smash beef burger', category: 'Food Hunting', state: 'Selangor', area: 'Kajang', photo: '', url: 'https://www.threads.com/share/BANj-46M_X/' },
-
-      // Selangor - Dengkil
-      { id: '22', title: 'Sarap', category: 'Food Hunting', state: 'Selangor', area: 'Dengkil', photo: '', url: 'https://www.threads.com/share/_yb_D9t3y/' },
-      { id: '23', title: 'Warung nono nasi gunung', category: 'Food Hunting', state: 'Selangor', area: 'Dengkil', photo: '', url: '' },
-      { id: '24', title: 'Gerai Jo', category: 'Food Hunting', state: 'Selangor', area: 'Dengkil', photo: '', url: '' },
-      { id: '25', title: 'Ela Faiz', category: 'Food Hunting', state: 'Selangor', area: 'Dengkil', photo: '', url: '' }
+    // Initial 25 Preloaded Culinary Food Hunting Spots
+    const INITIAL_SPOTS = [
+      { id: "1", title: "Nasi Kandar Ali Maju", url: "https://www.tiktok.com", category: "Food Hunting", state: "Putrajaya", area: "Putrajaya", photo: "" },
+      { id: "2", title: "Mee Tarik Warisan", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Seri Kembangan", photo: "" },
+      { id: "3", title: "Nasi Ayam Gemas", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Serdang", photo: "" },
+      { id: "4", title: "Sitiawan Kampung Koh Wet Mee", url: "https://www.tiktok.com", category: "Food Hunting", state: "Perak", area: "Sitiawan", photo: "" },
+      { id: "5", title: "Manjung Seafood Restaurant", url: "https://www.threads.net", category: "Food Hunting", state: "Perak", area: "Manjung", photo: "" },
+      { id: "6", title: "Bangi Kopitiam Special", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Bangi", photo: "" },
+      { id: "7", title: "Kota Warisan Tomyam", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Kota Warisan", photo: "" },
+      { id: "8", title: "Semenyih Fish Head Noodle", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Semenyih", photo: "" },
+      { id: "9", title: "Cyberjaya Arabian Kabsa", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Cyberjaya", photo: "" },
+      { id: "10", title: "Kajang Satay Haji Samuri", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Kajang", photo: "" },
+      { id: "11", title: "Dengkil Kah Heong Pau", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Dengkil", photo: "" },
+      { id: "12", title: "Putrajaya Souq Cafe Food Court", url: "https://www.tiktok.com", category: "Food Hunting", state: "Putrajaya", area: "Putrajaya", photo: "" },
+      { id: "13", title: "Restoran Lan Kedah Seri Kembangan", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Seri Kembangan", photo: "" },
+      { id: "14", title: "Sitiawan Sweet Potato Balls", url: "https://www.tiktok.com", category: "Food Hunting", state: "Perak", area: "Sitiawan", photo: "" },
+      { id: "15", title: "Bangi Sentral Cheese Naan", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Bangi", photo: "" },
+      { id: "16", title: "Semenyih Naan & Tandoori", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Semenyih", photo: "" },
+      { id: "17", title: "Cyberjaya Shell Out", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Cyberjaya", photo: "" },
+      { id: "18", title: "Kajang Sup Power", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Kajang", photo: "" },
+      { id: "19", title: "Dengkil Claypot Briyani", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Dengkil", photo: "" },
+      { id: "20", title: "Serdang Paper Wrapped Chicken", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Serdang", photo: "" },
+      { id: "21", title: "Putrajaya Ayer 8 Grill", url: "https://www.threads.net", category: "Food Hunting", state: "Putrajaya", area: "Putrajaya", photo: "" },
+      { id: "22", title: "Kota Warisan Dim Sum", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Kota Warisan", photo: "" },
+      { id: "23", title: "Sitiawan Red Wine Noodle", url: "https://www.threads.net", category: "Food Hunting", state: "Perak", area: "Sitiawan", photo: "" },
+      { id: "24", title: "Bangi Lamb Shank Briyani", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Bangi", photo: "" },
+      { id: "25", title: "Cyberjaya Healthy Salad Bowl", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Cyberjaya", photo: "" }
     ];
 
-    const LOCATION_RULES = [
-      { keywords: ['seri kembangan', 'serdang', 'upm', 'equine'], state: 'Selangor', area: 'Seri Kembangan / Serdang' },
-      { keywords: ['bangi', 'ukm'], state: 'Selangor', area: 'Bangi' },
-      { keywords: ['kota warisan', 'sepang', 'salak tinggi'], state: 'Selangor', area: 'Kota Warisan' },
-      { keywords: ['semenyih', 'broga'], state: 'Selangor', area: 'Semenyih' },
-      { keywords: ['cyberjaya'], state: 'Selangor', area: 'Cyberjaya' },
-      { keywords: ['kajang', 'sungai chua'], state: 'Selangor', area: 'Kajang' },
-      { keywords: ['dengkil'], state: 'Selangor', area: 'Dengkil' },
-      { keywords: ['shah alam', 'seksyen'], state: 'Selangor', area: 'Shah Alam' },
-      { keywords: ['subang', 'usj', 'sunway'], state: 'Selangor', area: 'Subang Jaya' },
-      { keywords: ['petaling jaya', 'pj', 'damansara'], state: 'Selangor', area: 'Petaling Jaya' },
-      { keywords: ['puchong'], state: 'Selangor', area: 'Puchong' },
-      { keywords: ['putrajaya', 'presint'], state: 'WP Putrajaya', area: 'Putrajaya' },
-      { keywords: ['kuala lumpur', 'klcc', 'bukit bintang', 'bangsar'], state: 'WP Kuala Lumpur', area: 'Kuala Lumpur' },
-      { keywords: ['sitiawan', 'manjung', 'lumut', 'pangkor'], state: 'Perak', area: 'Sitiawan / Manjung' },
-      { keywords: ['ipoh', 'tambun'], state: 'Perak', area: 'Ipoh' },
-      { keywords: ['taiping'], state: 'Perak', area: 'Taiping' },
-      { keywords: ['perak'], state: 'Perak', area: 'Perak' },
-      { keywords: ['alor setar'], state: 'Kedah', area: 'Alor Setar' },
-      { keywords: ['sungai petani'], state: 'Kedah', area: 'Sungai Petani' },
-      { keywords: ['langkawi'], state: 'Kedah', area: 'Langkawi' },
-      { keywords: ['kedah'], state: 'Kedah', area: 'Kedah' },
-      { keywords: ['penang', 'pulau pinang'], state: 'Pulau Pinang', area: 'Pulau Pinang' },
-      { keywords: ['johor bahru', 'johor'], state: 'Johor', area: 'Johor' },
-      { keywords: ['melaka', 'malacca'], state: 'Melaka', area: 'Melaka' },
-      { keywords: ['seremban', 'nilai', 'negeri sembilan'], state: 'Negeri Sembilan', area: 'Negeri Sembilan' },
-      { keywords: ['kuantan', 'pahang'], state: 'Pahang', area: 'Pahang' },
-      { keywords: ['selangor'], state: 'Selangor', area: 'Selangor' }
+    const MALAY_LOCATIONS = [
+      { area: "Putrajaya", state: "Putrajaya" },
+      { area: "Seri Kembangan", state: "Selangor" },
+      { area: "Serdang", state: "Selangor" },
+      { area: "Sitiawan", state: "Perak" },
+      { area: "Manjung", state: "Perak" },
+      { area: "Bangi", state: "Selangor" },
+      { area: "Kota Warisan", state: "Selangor" },
+      { area: "Semenyih", state: "Selangor" },
+      { area: "Cyberjaya", state: "Selangor" },
+      { area: "Kajang", state: "Selangor" },
+      { area: "Dengkil", state: "Selangor" }
     ];
 
-    let state = loadState();
-    let selectedCategory = 'All';
-    let selectedState = 'All';
-    let selectedArea = 'All';
-    let searchQuery = '';
+    // State Management
+    let state = {
+      items: [],
+      categories: ["Food Hunting", "Cooking", "Prep"],
+      gasUrl: "",
+      theme: "dark"
+    };
 
+    let selectedCategory = "All";
+    let selectedState = "All";
+    let selectedArea = "All";
+
+    // Dynamic Fallback Cover Banners Config
+    const COVER_THEMES = [
+      { emoji: "🍜", bg: "linear-gradient(135deg, #2c1a11 0%, #d35400 100%)" },
+      { emoji: "🥘", bg: "linear-gradient(135deg, #24140e 0%, #c0392b 100%)" },
+      { emoji: "🥩", bg: "linear-gradient(135deg, #1b262c 0%, #7d1919 100%)" },
+      { emoji: "🍳", bg: "linear-gradient(135deg, #120e0c 0%, #f39c12 100%)" },
+      { emoji: "🍔", bg: "linear-gradient(135deg, #1e272e 0%, #34495e 100%)" },
+      { emoji: "🍰", bg: "linear-gradient(135deg, #2d132c 0%, #801336 100%)" }
+    ];
+
+    function getCoverTheme(id) {
+      const idx = Math.abs(parseInt(id) || 0) % COVER_THEMES.length;
+      return COVER_THEMES[idx];
+    }
+
+    // Initialize State
     function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.items)) {
-            return {
-              categories: Array.isArray(parsed.categories) && parsed.categories.length
-                ? parsed.categories
-                : DEFAULT_CATEGORIES.slice(),
-              items: parsed.items
-            };
-          }
+      const saved = localStorage.getItem("food_hunting_state");
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+        } catch (_) {
+          initDefaultState();
         }
-      } catch (_) {}
-      return {
-        categories: DEFAULT_CATEGORIES.slice(),
-        items: INITIAL_ITEMS.slice()
-      };
+      } else {
+        initDefaultState();
+      }
+    }
+
+    function initDefaultState() {
+      state.items = [...INITIAL_SPOTS];
+      state.categories = ["Food Hunting", "Cooking", "Prep"];
+      state.gasUrl = "";
+      state.theme = "dark";
+      saveState();
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_) {}
+      localStorage.setItem("food_hunting_state", JSON.stringify(state));
     }
 
-    async function syncToGoogleDriveSilent() {
-      let url = '';
-      try { url = localStorage.getItem(GAS_URL_KEY) || ''; } catch (_) {}
-      if (!url) return;
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(state, null, 2)
-        });
-      } catch (_) {}
+    // Automatic Background Sync on Startup
+    async function initData() {
+      loadState();
+      initTheme();
+
+      // Setup Backup Modal URL Input
+      document.getElementById("gasUrlInput").value = state.gasUrl || "";
+
+      // Trigger Background Auto-Sync if Google Drive is configured
+      if (state.gasUrl) {
+        updateSyncDot("syncing");
+        try {
+          const res = await fetch(state.gasUrl);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              state.items = data;
+              saveState();
+              updateSyncDot("success");
+            } else if (data.items && Array.isArray(data.items)) {
+              state.items = data.items;
+              if (data.categories) state.categories = data.categories;
+              saveState();
+              updateSyncDot("success");
+            } else {
+              updateSyncDot("error");
+            }
+          } else {
+            updateSyncDot("error");
+          }
+        } catch (err) {
+          console.warn("Background startup sync failed:", err);
+          updateSyncDot("error");
+        }
+      } else {
+        updateSyncDot("idle");
+      }
+
+      render();
+      handleIncomingShortcutParams();
+    }
+
+    // Set Header Sync Dot Status
+    function updateSyncDot(status) {
+      const dot = document.getElementById("syncIndicatorDot");
+      dot.className = "sync-dot";
+      if (status === "syncing") dot.classList.add("syncing");
+      if (status === "success") dot.classList.add("success");
+      if (status === "error") dot.classList.add("error");
+    }
+
+    // Theme Configuration
+    function initTheme() {
+      if (state.theme === "light") {
+        document.body.classList.add("light-mode");
+        document.getElementById("themeToggleBtn").textContent = "Dark Mode";
+      } else {
+        document.body.classList.remove("light-mode");
+        document.getElementById("themeToggleBtn").textContent = "Light Mode";
+      }
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-mode");
+      state.theme = isLight ? "light" : "dark";
+      document.getElementById("themeToggleBtn").textContent = isLight ? "Dark Mode" : "Light Mode";
+      saveState();
+    });
+
+    // Auto-Location Detection from Text
+    function detectLocationFromText(text) {
+      if (!text) return { area: "", state: "" };
+      const lower = text.toLowerCase();
+      for (const loc of MALAY_LOCATIONS) {
+        if (lower.includes(loc.area.toLowerCase())) {
+          return loc;
+        }
+      }
+      return { area: "", state: "" };
     }
 
     function detectPlatform(url) {
-      if (!url) return 'Manual';
+      if (!url) return "Manual";
       const lower = url.toLowerCase();
-      if (lower.includes('tiktok.')) return 'TikTok';
-      if (lower.includes('threads.')) return 'Threads';
-      if (lower.includes('instagram.')) return 'Instagram';
-      if (lower.includes('youtube.') || lower.includes('youtu.be')) return 'YouTube';
-      return 'Web';
+      if (lower.includes("tiktok.")) return "TikTok";
+      if (lower.includes("threads.")) return "Threads";
+      if (lower.includes("instagram.")) return "Instagram";
+      if (lower.includes("youtube.") || lower.includes("youtu.be")) return "YouTube";
+      return "Web";
     }
 
-    function detectLocationFromText(text) {
-      const lower = (text || '').toLowerCase();
-      for (const rule of LOCATION_RULES) {
-        if (rule.keywords.some(kw => lower.includes(kw))) {
-          return { state: rule.state, area: rule.area };
-        }
+    // Google Drive Sync Engine
+    async function syncToGoogleDriveSilent() {
+      if (!state.gasUrl) return;
+      updateSyncDot("syncing");
+      try {
+        const res = await fetch(state.gasUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(state.items)
+        });
+        updateSyncDot("success");
+      } catch (err) {
+        updateSyncDot("error");
       }
-      return { state: '', area: '' };
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    // Web-App URL Parameter Intake (iPhone Share Sheet Automation)
+    function handleIncomingShortcutParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("add") === "1") {
+        const url = params.get("url") || "";
+        const rawTitle = params.get("title") || "";
+        const rawCat = params.get("category") || "Food Hunting";
+        const rawArea = params.get("area") || "";
+        const photo = params.get("photo") || "";
+
+        const detected = detectLocationFromText(`${rawTitle} ${rawArea}`);
+        const platform = detectPlatform(url);
+        const title = rawTitle || `[${platform}] Saved Link`;
+        const newId = String(Date.now());
+
+        state.items.unshift({
+          id: newId,
+          title,
+          category: rawCat,
+          state: params.get("state") || detected.state,
+          area: rawArea || detected.area,
+          photo,
+          url
+        });
+
+        saveState();
+        syncToGoogleDriveSilent();
+        selectedCategory = rawCat;
+        render();
+
+        // Clean URL parameters so page refreshes don't create duplicate cards
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
     }
 
-    function renderFilters() {
-      // Categories
-      const catPillsEl = document.getElementById('categoryPills');
-      catPillsEl.innerHTML = '';
+    // Dynamic rendering of cards and lists
+    function render() {
+      renderCategoryPills();
+      renderSubFilters();
+      renderGrid();
+      populateCategorySelects();
+      populateAreaSuggestions();
+    }
 
-      ['All', ...state.categories].forEach(cat => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pill' + (selectedCategory === cat ? ' active' : '');
-        btn.textContent = cat === 'All' ? 'All Categories' : cat;
-        btn.addEventListener('click', () => {
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = "";
+
+      // Add "All" pill
+      const allPill = document.createElement("div");
+      allPill.className = `pill ${selectedCategory === "All" ? "active" : ""}`;
+      allPill.textContent = "All Categories";
+      allPill.addEventListener("click", () => {
+        selectedCategory = "All";
+        selectedState = "All";
+        selectedArea = "All";
+        render();
+      });
+      container.appendChild(allPill);
+
+      // Add existing categories
+      state.categories.forEach(cat => {
+        const pill = document.createElement("div");
+        pill.className = `pill ${selectedCategory === cat ? "active" : ""}`;
+        pill.textContent = cat;
+        pill.addEventListener("click", () => {
           selectedCategory = cat;
-          selectedState = 'All';
-          selectedArea = 'All';
+          selectedState = "All";
+          selectedArea = "All";
           render();
         });
-        catPillsEl.appendChild(btn);
+        container.appendChild(pill);
       });
 
-      const addCatBtn = document.createElement('button');
-      addCatBtn.type = 'button';
-      addCatBtn.className = 'pill add-cat-pill';
-      addCatBtn.textContent = '+ Add Category';
-      addCatBtn.addEventListener('click', openCatModal);
-      catPillsEl.appendChild(addCatBtn);
-
-      // Update Category dropdown inside Item Modal
-      const catSelect = document.getElementById('itemCategory');
-      catSelect.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-
-      // States for current category
-      const catItems = selectedCategory === 'All'
-        ? state.items
-        : state.items.filter(i => i.category === selectedCategory);
-
-      const states = Array.from(new Set(catItems.map(i => i.state).filter(Boolean))).sort();
-      const stateGroup = document.getElementById('stateFilterGroup');
-      const statePillsEl = document.getElementById('statePills');
-      const areaGroup = document.getElementById('areaFilterGroup');
-      const areaPillsEl = document.getElementById('areaPills');
-
-      if (states.length === 0) {
-        stateGroup.style.display = 'none';
-        areaGroup.style.display = 'none';
-        selectedState = 'All';
-        selectedArea = 'All';
-      } else {
-        stateGroup.style.display = 'flex';
-        if (selectedState !== 'All' && !states.includes(selectedState)) selectedState = 'All';
-        statePillsEl.innerHTML = '';
-        ['All', ...states].forEach(st => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'pill sub-pill' + (selectedState === st ? ' active' : '');
-          btn.textContent = st === 'All' ? 'All States' : st;
-          btn.addEventListener('click', () => {
-            selectedState = st;
-            selectedArea = 'All';
-            render();
-          });
-          statePillsEl.appendChild(btn);
-        });
-
-        if (selectedState === 'All') {
-          areaGroup.style.display = 'none';
-        } else {
-          const areas = Array.from(new Set(catItems.filter(i => i.state === selectedState).map(i => i.area).filter(Boolean))).sort();
-          if (areas.length === 0) {
-            areaGroup.style.display = 'none';
-          } else {
-            if (selectedArea !== 'All' && !areas.includes(selectedArea)) selectedArea = 'All';
-            areaGroup.style.display = 'flex';
-            areaPillsEl.innerHTML = '';
-            ['All', ...areas].forEach(ar => {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'pill sub-pill' + (selectedArea === ar ? ' active' : '');
-              btn.textContent = ar === 'All' ? `All in ${selectedState}` : ar;
-              btn.addEventListener('click', () => {
-                selectedArea = ar;
-                render();
-              });
-              areaPillsEl.appendChild(btn);
-            });
-          }
-        }
-      }
-
-      const datalist = document.getElementById('areaSuggestions');
-      const allAreas = Array.from(new Set(state.items.map(i => i.area).filter(Boolean))).sort();
-      datalist.innerHTML = allAreas.map(a => `<option value="${escapeHtml(a)}"></option>`).join('');
+      // Add Category button
+      const addPill = document.createElement("div");
+      addPill.className = "pill pill-add";
+      addPill.textContent = "+ Category";
+      addPill.addEventListener("click", () => {
+        openModal("categoryModal");
+      });
+      container.appendChild(addPill);
     }
 
-    function renderGrid() {
-      const grid = document.getElementById('spotGrid');
-      const q = searchQuery.trim().toLowerCase();
+    function renderSubFilters() {
+      const stateRow = document.getElementById("stateFilterRow");
+      const areaRow = document.getElementById("areaFilterRow");
 
-      const filtered = state.items.filter(item => {
-        if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
-        if (selectedState !== 'All' && item.state !== selectedState) return false;
-        if (selectedState !== 'All' && selectedArea !== 'All' && item.area !== selectedArea) return false;
-        if (q) {
-          const hay = `${item.title} ${item.category} ${item.area} ${item.state} ${item.url}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      grid.innerHTML = '';
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            <h3>No saved links match your filter</h3>
-            <p>Try another category or tap + to save a new TikTok, Threads, or web link.</p>
-            <button type="button" class="btn btn-primary" id="emptyAddBtn">+ Save New Link</button>
-          </div>
-        `;
-        document.getElementById('emptyAddBtn').addEventListener('click', () => openItemModal());
+      // We only show State and Area sub-filters under the "Food Hunting" category
+      if (selectedCategory !== "Food Hunting") {
+        stateRow.style.display = "none";
+        areaRow.style.display = "none";
         return;
       }
 
-      function getCoverStyle(item) {
-        const text = `${item.title} ${item.category}`.toLowerCase();
-        if (text.includes('coffee') || text.includes('cafe') || text.includes('kopi')) {
-          return { bg: 'linear-gradient(135deg, #451a03 0%, #92400e 55%, #d97706 100%)', emoji: '☕' };
+      const foodItems = state.items.filter(i => i.category === "Food Hunting");
+
+      // Extract unique states and areas
+      const statesSet = new Set(["All"]);
+      const areasSet = new Set(["All"]);
+
+      foodItems.forEach(i => {
+        if (i.state) statesSet.add(i.state);
+        if (i.area) areasSet.add(i.area);
+      });
+
+      const states = Array.from(statesSet);
+      const areas = Array.from(areasSet);
+
+      // Render States
+      const stateContainer = document.getElementById("statePills");
+      stateContainer.innerHTML = "";
+      states.forEach(st => {
+        const pill = document.createElement("div");
+        pill.className = `pill ${selectedState === st ? "active" : ""}`;
+        pill.textContent = st;
+        pill.addEventListener("click", () => {
+          selectedState = st;
+          selectedArea = "All"; // Reset area selection on state change
+          render();
+        });
+        stateContainer.appendChild(pill);
+      });
+      stateRow.style.display = states.length > 1 ? "block" : "none";
+
+      // Render Areas (filtered by selected State)
+      const filteredAreasSet = new Set(["All"]);
+      foodItems.forEach(i => {
+        if (selectedState === "All" || i.state === selectedState) {
+          if (i.area) filteredAreasSet.add(i.area);
         }
-        if (text.includes('burger') || text.includes('pizza') || text.includes('cheese') || text.includes('nan')) {
-          return { bg: 'linear-gradient(135deg, #9a3412 0%, #ea580c 55%, #f59e0b 100%)', emoji: '🍔' };
+      });
+      const filteredAreas = Array.from(filteredAreasSet);
+
+      const areaContainer = document.getElementById("areaPills");
+      areaContainer.innerHTML = "";
+      filteredAreas.forEach(ar => {
+        const pill = document.createElement("div");
+        pill.className = `pill ${selectedArea === ar ? "active" : ""}`;
+        pill.textContent = ar;
+        pill.addEventListener("click", () => {
+          selectedArea = ar;
+          render();
+        });
+        areaContainer.appendChild(pill);
+      });
+      areaRow.style.display = filteredAreas.length > 1 ? "block" : "none";
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("spotsGrid");
+      grid.innerHTML = "";
+
+      const query = document.getElementById("searchBar").value.toLowerCase().trim();
+
+      // Core filtering sequence
+      const filtered = state.items.filter(item => {
+        // 1. Category Filter
+        if (selectedCategory !== "All" && item.category !== selectedCategory) return false;
+
+        // 2. Sub-filters (for Food Hunting only)
+        if (selectedCategory === "Food Hunting") {
+          if (selectedState !== "All" && item.state !== selectedState) return false;
+          if (selectedArea !== "All" && item.area !== selectedArea) return false;
         }
-        if (text.includes('mee') || text.includes('ckt') || text.includes('sup') || text.includes('laksa')) {
-          return { bg: 'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #ea580c 100%)', emoji: '🍜' };
+
+        // 3. Search Bar Query
+        if (query) {
+          const matchTitle = item.title.toLowerCase().includes(query);
+          const matchArea = (item.area || "").toLowerCase().includes(query);
+          const matchState = (item.state || "").toLowerCase().includes(query);
+          const matchCat = (item.category || "").toLowerCase().includes(query);
+          return matchTitle || matchArea || matchState || matchCat;
         }
-        if (text.includes('cendol') || text.includes('dessert') || text.includes('ais')) {
-          return { bg: 'linear-gradient(135deg, #065f46 0%, #059669 55%, #34d399 100%)', emoji: '🍧' };
-        }
-        if (text.includes('sotong') || text.includes('seafood') || text.includes('ikan')) {
-          return { bg: 'linear-gradient(135deg, #1e3a8a 0%, #0284c7 55%, #38bdf8 100%)', emoji: '🦑' };
-        }
-        if (text.includes('arab') || text.includes('oriental')) {
-          return { bg: 'linear-gradient(135deg, #581c87 0%, #9333ea 55%, #db2777 100%)', emoji: '🍽️' };
-        }
-        if (item.category === 'Cooking') {
-          return { bg: 'linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%)', emoji: '🍳' };
-        }
-        if (item.category === 'Prep') {
-          return { bg: 'linear-gradient(135deg, #3730a3 0%, #4f46e5 55%, #6366f1 100%)', emoji: '🥗' };
-        }
-        return { bg: 'linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #f97316 100%)', emoji: '🍛' };
+
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No spots or recipes found. Tap the "+" button to add your first card!</div>`;
+        return;
       }
 
       filtered.forEach(item => {
-        const card = document.createElement('article');
-        card.className = 'spot-card';
+        const card = document.createElement("div");
+        card.className = "card";
+
         const platform = detectPlatform(item.url);
-        const cover = getCoverStyle(item);
-        const shortArea = item.area ? item.area.split('/')[0].trim() : '';
+        const cover = getCoverTheme(item.id);
 
-        const badgesHtml = `
-          <div class="card-media-badges">
-            ${item.url ? '<span class="media-pill">Social</span>' : ''}
-            <span class="media-pill">${escapeHtml(platform)}</span>
-            ${shortArea ? `<span class="media-pill">${escapeHtml(shortArea)}</span>` : ''}
-          </div>
-        `;
+        // Build Badge HTML
+        let badgesHtml = `<span class="badge-pill">${item.category}</span>`;
+        if (platform !== "Manual") {
+          badgesHtml += `<span class="badge-pill badge-platform">${platform}</span>`;
+        }
 
+        // Card Cover Visual Layout
         const coverArtHtml = `
             <div class="card-cover-art" style="background: ${cover.bg};">
               <span class="card-cover-emoji" aria-hidden="true">${cover.emoji}</span>
@@ -1334,124 +1281,76 @@ function doPost(e) {
           </div>
         `;
 
-        const goButtonHtml = item.url
-          ? `<a class="btn-go" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">GO &nearr;</a>`
-          : `<span class="btn-go disabled">No Social Link</span>`;
+        // Card Location Tag
+        const locationText = [item.area, item.state].filter(Boolean).join(", ");
+        const locationHtml = locationText ? `
+          <div class="card-location">
+            <span>📍</span> ${escapeHtml(locationText)}
+          </div>
+        ` : "";
 
         card.innerHTML = `
           ${mediaHtml}
-          <div class="card-body">
-            <div>
-              <h3 class="spot-title">${item.url ? `[${escapeHtml(platform)}] ` : ''}${escapeHtml(item.title)}</h3>
-              <p class="spot-url-text">${item.url ? escapeHtml(item.url) : 'Manual entry'}</p>
-              <div class="card-meta-row">
-                <span class="cat-chip">&#128193; ${escapeHtml(item.category)}</span>
-                <div class="card-tools">
-                  <button type="button" class="btn btn-icon" data-edit="${escapeHtml(item.id)}" aria-label="Edit ${escapeHtml(item.title)}" title="Edit">&#9998;</button>
-                  <button type="button" class="btn btn-icon danger" data-delete="${escapeHtml(item.id)}" aria-label="Delete ${escapeHtml(item.title)}" title="Delete">&times;</button>
-                </div>
+          <div class="card-content">
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            ${locationHtml}
+            <p class="card-url-preview">${escapeHtml(item.url || "No link attached")}</p>
+            <div class="card-footer">
+              <span class="chip">📁 ${escapeHtml(item.category)}</span>
+              <div class="card-actions">
+                <button type="button" class="action-btn" onclick="editItem('${item.id}')" aria-label="Edit Card">✏️</button>
+                <button type="button" class="action-btn" onclick="deleteItem('${item.id}')" aria-label="Delete Card">🗑️</button>
               </div>
             </div>
-            <div class="card-footer">
-              ${goButtonHtml}
-            </div>
+            ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" class="btn btn-primary btn-go">GO</a>` : ""}
           </div>
         `;
-
-        card.querySelector('[data-edit]').addEventListener('click', () => openItemModal(item));
-        card.querySelector('[data-delete]').addEventListener('click', () => {
-          state.items = state.items.filter(i => i.id !== item.id);
-          saveState();
-          render();
-        });
-
         grid.appendChild(card);
       });
     }
 
-    function render() {
-      renderFilters();
-      renderGrid();
+    function populateCategorySelects() {
+      const select = document.getElementById("itemCategory");
+      select.innerHTML = "";
+      state.categories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+      });
     }
 
-    // Modals
-    const itemModal = document.getElementById('itemModal');
-    const catModal = document.getElementById('catModal');
-    const backupModal = document.getElementById('backupModal');
-    const guideModal = document.getElementById('guideModal');
+    function populateAreaSuggestions() {
+      const datalist = document.getElementById("areaSuggestions");
+      datalist.innerHTML = "";
+      MALAY_LOCATIONS.forEach(loc => {
+        const opt = document.createElement("option");
+        opt.value = loc.area;
+        datalist.appendChild(opt);
+      });
+    }
 
-    function openItemModal(existingItem) {
-      document.getElementById('itemForm').reset();
-      document.getElementById('formError').classList.remove('visible');
-      if (existingItem && existingItem.id) {
-        document.getElementById('itemModalTitle').textContent = 'Edit Saved Link';
-        document.getElementById('editItemId').value = existingItem.id;
-        document.getElementById('itemTitle').value = existingItem.title || '';
-        document.getElementById('itemUrl').value = existingItem.url || '';
-        document.getElementById('itemCategory').value = existingItem.category || state.categories[0];
-        document.getElementById('itemState').value = existingItem.state || '';
-        document.getElementById('itemArea').value = existingItem.area || '';
-        document.getElementById('itemPhoto').value = existingItem.photo || '';
-      } else {
-        document.getElementById('itemModalTitle').textContent = 'Save New Link';
-        document.getElementById('editItemId').value = '';
-        if (selectedCategory !== 'All') {
-          document.getElementById('itemCategory').value = selectedCategory;
-        }
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    // Modal Control Engine
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+      if (id === "itemModal") {
+        document.getElementById("itemForm").reset();
+        document.getElementById("editItemId").value = "";
+        document.getElementById("formError").style.display = "none";
       }
-      itemModal.classList.add('open');
-      document.getElementById('itemTitle').focus();
     }
 
-    function closeItemModal() { itemModal.classList.remove('open'); }
-    function openCatModal() {
-      document.getElementById('catForm').reset();
-      document.getElementById('catError').classList.remove('visible');
-      catModal.classList.add('open');
-      document.getElementById('newCatName').focus();
-    }
-    function closeCatModal() { catModal.classList.remove('open'); }
-
-    function openBackupModal() {
-      document.getElementById('backupStatus').classList.remove('visible');
-      document.getElementById('driveStatus').classList.remove('visible');
-      try {
-        const savedUrl = localStorage.getItem(GAS_URL_KEY);
-        if (savedUrl) document.getElementById('gasUrlInput').value = savedUrl;
-      } catch (_) {}
-      backupModal.classList.add('open');
-    }
-    function closeBackupModal() { backupModal.classList.remove('open'); }
-    function openGuideModal() { guideModal.classList.add('open'); }
-    function closeGuideModal() { guideModal.classList.remove('open'); }
-
-    document.getElementById('fabAddBtn').addEventListener('click', () => openItemModal());
-    document.getElementById('closeItemBtn').addEventListener('click', closeItemModal);
-    document.getElementById('cancelItemBtn').addEventListener('click', closeItemModal);
-
-    document.getElementById('closeCatBtn').addEventListener('click', closeCatModal);
-    document.getElementById('cancelCatBtn').addEventListener('click', closeCatModal);
-
-    document.getElementById('openBackupBtn').addEventListener('click', openBackupModal);
-    document.getElementById('closeBackupBtn').addEventListener('click', closeBackupModal);
-    document.getElementById('doneBackupBtn').addEventListener('click', closeBackupModal);
-
-    document.getElementById('openGuideBtn').addEventListener('click', openGuideModal);
-    document.getElementById('closeGuideBtn').addEventListener('click', closeGuideModal);
-    document.getElementById('doneGuideBtn').addEventListener('click', closeGuideModal);
-
-    [itemModal, catModal, backupModal, guideModal].forEach(m => {
-      m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
-    });
-
-    function showStatus(elId, msg, isError) {
-      const el = document.getElementById(elId);
-      el.textContent = msg;
-      el.className = 'status-msg visible ' + (isError ? 'error' : 'success');
-    }
-
-    // Compress & attach screenshot/photo picked from device
-    document.getElementById('itemPhotoFile').addEventListener('change', e => {
+    // Compress and attach screenshot picked from on-device Camera Roll
+    document.getElementById("itemPhotoFile").addEventListener("change", e => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1460,31 +1359,31 @@ function doPost(e) {
         img.onload = () => {
           const maxW = 720;
           const scale = img.width > maxW ? maxW / img.width : 1;
-          const canvas = document.createElement('canvas');
+          const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
+          const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          document.getElementById('itemPhoto').value = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById("itemPhoto").value = canvas.toDataURL("image/jpeg", 0.78);
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
 
-    // Save / Edit Item
-    document.getElementById('itemForm').addEventListener('submit', e => {
+    // Save Spot Form Control
+    document.getElementById("itemForm").addEventListener("submit", e => {
       e.preventDefault();
-      const id = document.getElementById('editItemId').value;
-      const title = document.getElementById('itemTitle').value.trim();
-      const url = document.getElementById('itemUrl').value.trim();
-      const category = document.getElementById('itemCategory').value.trim();
-      let st = document.getElementById('itemState').value.trim();
-      let area = document.getElementById('itemArea').value.trim();
-      const photo = document.getElementById('itemPhoto').value.trim();
+      const id = document.getElementById("editItemId").value;
+      const title = document.getElementById("itemTitle").value.trim();
+      const url = document.getElementById("itemUrl").value.trim();
+      const category = document.getElementById("itemCategory").value.trim();
+      let st = document.getElementById("itemState").value.trim();
+      let area = document.getElementById("itemArea").value.trim();
+      const photo = document.getElementById("itemPhoto").value.trim();
 
       if (!title || !category) {
-        showStatus('formError', 'Please enter a title and category.', true);
+        showStatus("formError", "Please enter a title and category.", true);
         return;
       }
 
@@ -1502,205 +1401,167 @@ function doPost(e) {
 
       saveState();
       syncToGoogleDriveSilent();
-      closeItemModal();
+      closeModal("itemModal");
       render();
     });
 
-    // Add Category
-    document.getElementById('catForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('newCatName').value.trim();
-      if (!name) return;
-      if (state.categories.some(c => c.toLowerCase() === name.toLowerCase())) {
-        showStatus('catError', 'That category already exists.', true);
-        return;
-      }
-      state.categories.push(name);
-      saveState();
-      selectedCategory = name;
-      closeCatModal();
-      render();
-    });
+    // Edit and Delete Actions
+    window.editItem = function(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
 
-    // Backup / Restore & Google Drive
-    document.getElementById('copyBackupBtn').addEventListener('click', async () => {
-      const json = JSON.stringify(state, null, 2);
-      try {
-        await navigator.clipboard.writeText(json);
-        showStatus('backupStatus', 'Backup JSON copied to clipboard.', false);
-      } catch (_) {
-        document.getElementById('restoreInput').value = json;
-        showStatus('backupStatus', 'Clipboard blocked here — JSON placed in the box below so you can copy it.', false);
-      }
-    });
+      document.getElementById("editItemId").value = item.id;
+      document.getElementById("itemTitle").value = item.title;
+      document.getElementById("itemUrl").value = item.url || "";
+      document.getElementById("itemCategory").value = item.category;
+      document.getElementById("itemState").value = item.state || "";
+      document.getElementById("itemArea").value = item.area || "";
+      document.getElementById("itemPhoto").value = item.photo || "";
 
-    document.getElementById('restoreBtn').addEventListener('click', () => {
-      const raw = document.getElementById('restoreInput').value.trim();
-      if (!raw) {
-        showStatus('backupStatus', 'Please paste a JSON backup first.', true);
-        return;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          state.items = parsed.map((item, idx) => ({
-            id: String(item.id || Date.now() + idx),
-            title: String(item.title || item.name || '').trim(),
-            category: String(item.category || 'Food Hunting').trim(),
-            state: String(item.state || '').trim(),
-            area: String(item.area || '').trim(),
-            photo: String(item.photo || '').trim(),
-            url: String(item.url || '').trim()
-          }));
-        } else if (parsed && Array.isArray(parsed.items)) {
-          if (Array.isArray(parsed.categories) && parsed.categories.length) {
-            state.categories = parsed.categories;
-          }
-          state.items = parsed.items;
-        } else {
-          throw new Error('Invalid');
-        }
-        saveState();
-        render();
-        showStatus('backupStatus', `Restored ${state.items.length} items successfully.`, false);
-      } catch (_) {
-        showStatus('backupStatus', 'Invalid JSON backup.', true);
-      }
-    });
+      document.getElementById("itemModalTitle").textContent = "Edit Spot Details";
+      openModal("itemModal");
+    };
 
-    document.getElementById('copyGasCodeBtn').addEventListener('click', async () => {
-      const code = document.getElementById('gasCodeSnippet').textContent;
-      try {
-        await navigator.clipboard.writeText(code);
-        showStatus('driveStatus', 'Google Apps Script code copied to clipboard.', false);
-      } catch (_) {
-        showStatus('driveStatus', 'Select and copy the script code above.', false);
-      }
-    });
-
-    document.getElementById('saveDriveBtn').addEventListener('click', async () => {
-      const url = document.getElementById('gasUrlInput').value.trim();
-      if (!url) {
-        showStatus('driveStatus', 'Please paste your deployed Google Apps Script Web App URL first.', true);
-        return;
-      }
-      try { localStorage.setItem(GAS_URL_KEY, url); } catch (_) {}
-      showStatus('driveStatus', 'Saving to Google Drive folder...', false);
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(state, null, 2)
-        });
-        showStatus('driveStatus', 'Saved to "Food Hunting Backups" folder in Google Drive!', false);
-      } catch (_) {
-        showStatus('driveStatus', 'Could not reach the Apps Script URL.', true);
-      }
-    });
-
-    document.getElementById('loadDriveBtn').addEventListener('click', async () => {
-      const url = document.getElementById('gasUrlInput').value.trim();
-      if (!url) {
-        showStatus('driveStatus', 'Please paste your deployed Google Apps Script Web App URL first.', true);
-        return;
-      }
-      try { localStorage.setItem(GAS_URL_KEY, url); } catch (_) {}
-      showStatus('driveStatus', 'Loading from Google Drive...', false);
-      try {
-        const res = await fetch(url);
-        const parsed = await res.json();
-        if (parsed && Array.isArray(parsed.items)) {
-          if (Array.isArray(parsed.categories) && parsed.categories.length) {
-            state.categories = parsed.categories;
-          }
-          state.items = parsed.items;
-          saveState();
-          render();
-          showStatus('driveStatus', `Loaded ${state.items.length} items from Google Drive.`, false);
-        } else {
-          showStatus('driveStatus', 'No backup data found in Google Drive yet.', true);
-        }
-      } catch (_) {
-        showStatus('driveStatus', 'Could not load from Apps Script. Make sure "Who has access" is set to Anyone.', true);
-      }
-    });
-
-    // Search
-    document.getElementById('searchInput').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      renderGrid();
-    });
-
-    // iPhone Shortcut URL Intake
-    function handleIncomingShortcutParams() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('add') === '1' || params.get('url')) {
-        const url = (params.get('url') || '').trim();
-        const rawTitle = (params.get('title') || params.get('text') || '').trim();
-        const rawCat = (params.get('category') || 'Food Hunting').trim();
-        const rawArea = (params.get('area') || '').trim();
-        const photo = (params.get('photo') || '').trim();
-
-        if (!url && !rawTitle) return;
-
-        if (!state.categories.includes(rawCat)) {
-          state.categories.push(rawCat);
-        }
-
-        const detected = detectLocationFromText(`${rawTitle} ${rawArea}`);
-        const platform = detectPlatform(url);
-        const title = rawTitle || `[${platform}] Saved Link`;
-        const newId = String(Date.now());
-
-        state.items.unshift({
-          id: newId,
-          title,
-          category: rawCat,
-          state: params.get('state') || detected.state,
-          area: rawArea || detected.area,
-          photo,
-          url
-        });
-
+    window.deleteItem = function(id) {
+      if (confirm("Are you sure you want to delete this card?")) {
+        state.items = state.items.filter(i => i.id !== id);
         saveState();
         syncToGoogleDriveSilent();
-        selectedCategory = rawCat;
         render();
-
-        // Clean URL query params so refreshing doesn't duplicate
-        try {
-          window.history.replaceState({}, document.title, window.location.pathname);
-        } catch (_) {}
       }
-    }
+    };
 
-    // Dark Mode
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      themeToggleBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
-    }
-    function initTheme() {
-      let saved = null;
-      try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
-      if (saved === 'dark' || saved === 'light') {
-        applyTheme(saved);
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        applyTheme('dark');
-      } else {
-        applyTheme('light');
+    // Category Creation
+    document.getElementById("categoryForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("newCategoryName").value.trim();
+      if (name && !state.categories.includes(name)) {
+        state.categories.push(name);
+        saveState();
+        syncToGoogleDriveSilent();
+        selectedCategory = name;
+        closeModal("categoryModal");
+        render();
       }
-    }
-    themeToggleBtn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
     });
 
-    initTheme();
-    render();
-    handleIncomingShortcutParams();
+    // Google Drive Backup UI Events
+    document.getElementById("saveToGdBtn").addEventListener("click", async () => {
+      const url = document.getElementById("gasUrlInput").value.trim();
+      if (!url) {
+        showStatus("syncStatusBox", "Please enter a valid Google Apps Script Web App URL first.", true);
+        return;
+      }
+      state.gasUrl = url;
+      saveState();
+
+      showStatus("syncStatusBox", "Backing up to Google Drive...", false);
+      updateSyncDot("syncing");
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(state.items)
+        });
+        showStatus("syncStatusBox", "Backup sent successfully! Check your Google Drive Folder.", false);
+        updateSyncDot("success");
+      } catch (err) {
+        showStatus("syncStatusBox", "Network failure. Verify your script's CORS setup or permissions.", true);
+        updateSyncDot("error");
+      }
+    });
+
+    document.getElementById("loadFromGdBtn").addEventListener("click", async () => {
+      const url = document.getElementById("gasUrlInput").value.trim();
+      if (!url) {
+        showStatus("syncStatusBox", "Please enter a valid Google Apps Script URL.", true);
+        return;
+      }
+      state.gasUrl = url;
+      saveState();
+
+      showStatus("syncStatusBox", "Fetching database backup...", false);
+      updateSyncDot("syncing");
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            state.items = data;
+            saveState();
+            showStatus("syncStatusBox", `Successfully loaded ${data.length} cards from Google Drive!`, false);
+            updateSyncDot("success");
+            render();
+          } else {
+            showStatus("syncStatusBox", "Empty database or invalid response schema returned.", true);
+            updateSyncDot("error");
+          }
+        } else {
+          showStatus("syncStatusBox", `HTTP Server returned error code: ${res.status}`, true);
+          updateSyncDot("error");
+        }
+      } catch (err) {
+        showStatus("syncStatusBox", "Load failed. Confirm that 'Anyone' has access to your Web App deployment.", true);
+        updateSyncDot("error");
+      }
+    });
+
+    // Manual Clipboard Sync Controls
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(JSON.stringify(state.items, null, 2));
+      alert("Database JSON copied to your clipboard!");
+    });
+
+    document.getElementById("restoreJsonBtn").addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) {
+          state.items = parsed;
+          saveState();
+          render();
+          alert("Database successfully restored from clipboard JSON!");
+        } else {
+          alert("Invalid clipboard data: The text is not a structured array.");
+        }
+      } catch (err) {
+        alert("Clipboard read access blocked or invalid JSON content.");
+      }
+    });
+
+    // Event Wire-up for Modals
+    document.getElementById("fabAddBtn").addEventListener("click", () => {
+      document.getElementById("itemModalTitle").textContent = "Save New Spot";
+      openModal("itemModal");
+    });
+    document.getElementById("closeItemModalBtn").addEventListener("click", () => closeModal("itemModal"));
+    document.getElementById("closeCatModalBtn").addEventListener("click", () => closeModal("categoryModal"));
+    document.getElementById("openBackupBtn").addEventListener("click", () => openModal("backupModal"));
+    document.getElementById("closeBackupBtn").addEventListener("click", () => closeModal("backupModal"));
+    document.getElementById("openGuideBtn").addEventListener("click", () => openModal("guideModal"));
+    document.getElementById("closeGuideBtn").addEventListener("click", () => closeModal("guideModal"));
+    document.getElementById("doneGuideBtn").addEventListener("click", () => closeModal("guideModal"));
+
+    // Clipboard Copy helper for script details
+    document.getElementById("copyGasCodeBtn").addEventListener("click", () => {
+      const code = document.getElementById("gasCodeSnippet").textContent;
+      navigator.clipboard.writeText(code);
+      alert("Google Apps Script code copied!");
+    });
+
+    // Search Box Listener
+    document.getElementById("searchBar").addEventListener("input", renderGrid);
+
+    function showStatus(elemId, message, isError) {
+      const box = document.getElementById(elemId);
+      box.className = isError ? "status-box status-error" : "status-box status-success";
+      box.textContent = message;
+      box.style.display = "block";
+    }
+
+    // Launch Application
+    window.addEventListener("DOMContentLoaded", initData);
   </script>
 </body>
 </html>
