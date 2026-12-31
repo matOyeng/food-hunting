@@ -51,7 +51,7 @@
     header {
       background-color: var(--bg-card);
       border-bottom: 1px solid var(--border);
-      padding: 16px;
+      padding: 16px 16px 0;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -59,7 +59,7 @@
 
     .header-container {
       max-width: 800px;
-      margin: 0 auto;
+      margin: 0 auto 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -94,6 +94,55 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    /* Category Navbar */
+    .cat-navbar {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-top: 1px solid var(--border);
+      padding-top: 2px;
+    }
+
+    .cat-navbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-tab-add {
+      color: var(--accent);
+      opacity: 0.85;
+      font-size: 13px;
+    }
+
+    .nav-tab-add:hover {
+      opacity: 1;
     }
 
     .btn {
@@ -148,7 +197,7 @@
       padding: 16px;
     }
 
-    /* Search and Category Filters */
+    /* Search and Location Filters */
     .filter-section {
       display: flex;
       flex-direction: column;
@@ -217,12 +266,6 @@
       border-color: var(--accent);
     }
 
-    .pill-add {
-      border-style: dashed;
-      color: var(--accent);
-    }
-
-    /* Sub-filter for Combined Location */
     .sub-filter-title {
       font-size: 12px;
       text-transform: uppercase;
@@ -604,7 +647,7 @@
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
-  <!-- Sticky Top Bar -->
+  <!-- Sticky Top Bar + Category Navbar -->
   <header>
     <div class="header-container">
       <h1>Food &amp; Social Vault <span class="sync-dot" id="syncIndicatorDot" title="Google Drive Sync Status"></span></h1>
@@ -614,6 +657,7 @@
         <button type="button" class="btn btn-header" id="openGuideBtn">iPhone Shortcut</button>
       </div>
     </div>
+    <nav class="cat-navbar" id="categoryNavbar" aria-label="Categories"></nav>
   </header>
 
   <!-- Main Workspace -->
@@ -625,12 +669,9 @@
         <input type="text" id="searchBar" class="search-input" placeholder="Search by name, location, keyword...">
       </div>
 
-      <!-- Categories Filter Pills -->
-      <div class="pills-container" id="categoryPills"></div>
-
-      <!-- Combined Location Sub-filter -->
-      <div id="locationFilterRow" style="display: none;">
-        <div class="sub-filter-title">Location (State / Area / Town)</div>
+      <!-- Location Filter Pills (Available inside every Category tab) -->
+      <div id="locationFilterRow">
+        <div class="sub-filter-title">Filter by Location</div>
         <div class="pills-container" id="locationPills"></div>
       </div>
     </div>
@@ -671,7 +712,7 @@
 
           <div class="form-field">
             <label for="itemLocation">Location (State / Area / Town)</label>
-            <input type="text" id="itemLocation" class="input" list="locationSuggestions" placeholder="e.g. Seri Kembangan, Selangor or Putrajaya">
+            <input type="text" id="itemLocation" class="input" list="locationSuggestions" placeholder="e.g. Cyberjaya, Selangor or Manjung, Perak">
             <datalist id="locationSuggestions"></datalist>
           </div>
 
@@ -777,7 +818,7 @@ function doPost(e) {
     </div>
   </div>
 
-  <!-- iPhone Shortcut Guide Modal (Fast, No Photos, Category -> Title -> Location -> URL) -->
+  <!-- iPhone Shortcut Guide Modal -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
     <div class="modal">
       <div class="modal-header">
@@ -801,7 +842,7 @@ function doPost(e) {
             <strong>2. Choose from Menu:</strong> Prompt <em>"Select Category"</em> with options: <code>Food Hunting</code>, <code>Cooking</code>, <code>Prep</code>.<br>
             <strong>3. Inside each Menu branch, add:</strong><br>
             &nbsp;&nbsp;&bull; <strong>Ask for Input (Text):</strong> <em>"Title / Spot Name?"</em> &rarr; <strong>URL Encode</strong>.<br>
-            &nbsp;&nbsp;&bull; <strong>Ask for Input (Text):</strong> <em>"Location (State / Area / Town)?"</em> &rarr; <strong>URL Encode</strong>.<br>
+            &nbsp;&nbsp;&bull; <strong>Ask for Input (Text):</strong> <em>"Location (State / Area / Town)?"</em> (optional) &rarr; <strong>URL Encode</strong>.<br>
             &nbsp;&nbsp;&bull; <strong>Open URL</strong> (no spaces!):
           </p>
           <code class="code-snippet">[Your GitHub Pages URL]?add=1&amp;url=[Encoded Social URL]&amp;category=Food%20Hunting&amp;title=[Encoded Title]&amp;location=[Encoded Location]</code>
@@ -814,7 +855,6 @@ function doPost(e) {
   </div>
 
   <script>
-    // Initial 25 Preloaded Culinary Food Hunting Spots (Combined Location)
     const INITIAL_SPOTS = [
       { id: "1", title: "Nasi Kandar Ali Maju", url: "https://www.tiktok.com", category: "Food Hunting", location: "Putrajaya" },
       { id: "2", title: "Mee Tarik Warisan", url: "https://www.tiktok.com", category: "Food Hunting", location: "Seri Kembangan, Selangor" },
@@ -864,7 +904,7 @@ function doPost(e) {
       theme: "dark"
     };
 
-    let selectedCategory = "All";
+    let selectedCategory = "Food Hunting";
     let selectedLocation = "All";
 
     const COVER_THEMES = [
@@ -954,7 +994,7 @@ function doPost(e) {
           } else {
             updateSyncDot("error");
           }
-        } catch (err) {
+        } catch (_) {
           updateSyncDot("error");
         }
       } else {
@@ -973,7 +1013,6 @@ function doPost(e) {
       if (status === "error") dot.classList.add("error");
     }
 
-    // Theme Configuration
     function initTheme() {
       if (state.theme === "light") {
         document.body.classList.add("light-mode");
@@ -1069,65 +1108,56 @@ function doPost(e) {
     }
 
     function render() {
-      renderCategoryPills();
+      renderCategoryNavbar();
       renderLocationFilter();
       renderGrid();
       populateCategorySelects();
       populateLocationSuggestions();
     }
 
-    function renderCategoryPills() {
-      const container = document.getElementById("categoryPills");
-      container.innerHTML = "";
+    // Render Sticky Category Navbar
+    function renderCategoryNavbar() {
+      const nav = document.getElementById("categoryNavbar");
+      nav.innerHTML = "";
 
-      const allPill = document.createElement("div");
-      allPill.className = `pill ${selectedCategory === "All" ? "active" : ""}`;
-      allPill.textContent = "All Categories";
-      allPill.addEventListener("click", () => {
-        selectedCategory = "All";
-        selectedLocation = "All";
-        render();
-      });
-      container.appendChild(allPill);
-
-      state.categories.forEach(cat => {
-        const pill = document.createElement("div");
-        pill.className = `pill ${selectedCategory === cat ? "active" : ""}`;
-        pill.textContent = cat;
-        pill.addEventListener("click", () => {
+      const tabs = [...state.categories, "All"];
+      tabs.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `nav-tab ${selectedCategory === cat ? "active" : ""}`;
+        btn.textContent = cat === "All" ? "All" : cat;
+        btn.addEventListener("click", () => {
           selectedCategory = cat;
           selectedLocation = "All";
           render();
         });
-        container.appendChild(pill);
+        nav.appendChild(btn);
       });
 
-      const addPill = document.createElement("div");
-      addPill.className = "pill pill-add";
-      addPill.textContent = "+ Category";
-      addPill.addEventListener("click", () => openModal("categoryModal"));
-      container.appendChild(addPill);
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "nav-tab nav-tab-add";
+      addBtn.textContent = "+ Category";
+      addBtn.addEventListener("click", () => openModal("categoryModal"));
+      nav.appendChild(addBtn);
     }
 
+    // Render Location Filter Pills inside EVERY Category tab
     function renderLocationFilter() {
-      const row = document.getElementById("locationFilterRow");
       const container = document.getElementById("locationPills");
       const scopedItems = selectedCategory === "All"
         ? state.items
         : state.items.filter(i => i.category === selectedCategory);
 
-      const locSet = new Set(["All"]);
-      scopedItems.forEach(i => {
-        if (i.location) locSet.add(i.location);
-      });
+      const scopedLocs = [...new Set(scopedItems.map(i => i.location).filter(Boolean))].sort();
+      const allKnownLocs = [...new Set([
+        ...state.items.map(i => i.location).filter(Boolean),
+        ...MALAY_LOCATIONS.map(l => l.label)
+      ])].sort();
 
-      const locations = Array.from(locSet);
-      if (locations.length <= 1) {
-        row.style.display = "none";
-        return;
-      }
+      // Show locations present in this category; if none yet, show known locations (Cyberjaya, Manjung, etc.)
+      const locations = ["All", ...(scopedLocs.length > 0 ? scopedLocs : allKnownLocs)];
 
-      row.style.display = "block";
       container.innerHTML = "";
       locations.forEach(loc => {
         const pill = document.createElement("div");
@@ -1157,7 +1187,9 @@ function doPost(e) {
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">No spots or recipes found. Tap the "+" button to add your first card!</div>`;
+        const locNote = selectedLocation !== "All" ? ` in ${escapeHtml(selectedLocation)}` : "";
+        const catNote = selectedCategory !== "All" ? ` under ${escapeHtml(selectedCategory)}` : "";
+        grid.innerHTML = `<div class="empty-state">No spots found${catNote}${locNote}. Tap the "+" button to add one!</div>`;
         return;
       }
 
