@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Food & Social Vault</title>
+  <title>Food &amp; Social Vault</title>
   <style>
     :root {
       --bg-dark: #120e0c;
@@ -13,13 +13,11 @@
       --text-dark: #f5f0eb;
       --muted-dark: #a89f98;
       --border-dark: #2c221e;
-
       --bg-light: #faf8f5;
       --bg-card-light: #ffffff;
       --text-light: #2c221e;
       --muted-light: #7a6e65;
       --border-light: #e8e2dc;
-
       --bg: var(--bg-dark);
       --bg-card: var(--bg-card-dark);
       --text: var(--text-dark);
@@ -65,6 +63,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     h1 {
@@ -81,10 +81,11 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: #7a6e65; /* Default Idle Muted */
+      background-color: #7a6e65;
       display: inline-block;
       transition: background-color 0.3s;
     }
+
     .sync-dot.syncing { background-color: #f39c12; }
     .sync-dot.success { background-color: #2ecc71; }
     .sync-dot.error { background-color: #e74c3c; }
@@ -92,6 +93,7 @@
     .topbar-actions {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -106,12 +108,14 @@
       justify-content: center;
       gap: 6px;
       transition: all 0.2s;
+      text-decoration: none;
     }
 
     .btn-primary {
       background-color: var(--accent);
       color: #ffffff;
     }
+
     .btn-primary:hover {
       background-color: var(--accent-hover);
     }
@@ -128,8 +132,14 @@
       padding: 6px 12px;
       font-size: 12px;
     }
+
     .btn-header:hover {
       background-color: var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
     }
 
     main {
@@ -161,6 +171,10 @@
       outline: none;
     }
 
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
     .search-icon {
       position: absolute;
       left: 14px;
@@ -178,6 +192,7 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
     }
+
     .pills-container::-webkit-scrollbar {
       display: none;
     }
@@ -193,6 +208,7 @@
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
+      transition: all 0.15s;
     }
 
     .pill.active {
@@ -206,13 +222,13 @@
       color: var(--accent);
     }
 
-    /* Sub-filters for Food Hunting States & Towns */
+    /* Sub-filter for Combined Location */
     .sub-filter-title {
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      margin-top: 4px;
+      margin-bottom: 6px;
     }
 
     /* Grid Layout */
@@ -237,26 +253,23 @@
       display: flex;
       flex-direction: column;
       position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
     .card-media {
       width: 100%;
-      height: 140px;
+      height: 118px;
       position: relative;
       background-color: #241a16;
       overflow: hidden;
     }
 
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    /* Layered Fallback Styled Banner */
+    /* Styled Gradient Header Banner */
     .card-cover-art {
       position: absolute;
       inset: 0;
@@ -265,14 +278,14 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px 16px;
       text-align: center;
       color: #ffffff;
     }
 
     .card-cover-emoji {
-      font-size: 28px;
-      margin-bottom: 6px;
+      font-size: 26px;
+      margin-bottom: 5px;
     }
 
     .card-cover-headline {
@@ -281,13 +294,17 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
       line-height: 1.2;
-      opacity: 0.95;
+      opacity: 0.96;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .card-cover-sub {
       font-size: 11px;
       margin-top: 4px;
-      opacity: 0.75;
+      opacity: 0.8;
       font-weight: 600;
     }
 
@@ -420,12 +437,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
       cursor: pointer;
       z-index: 90;
       border: none;
       transition: transform 0.2s, background-color 0.2s;
     }
+
     .fab:active {
       transform: scale(0.95);
     }
@@ -434,7 +452,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0,0,0,0.6);
+      background-color: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 200;
@@ -453,7 +471,7 @@
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     }
 
     .modal-header {
@@ -487,12 +505,6 @@
       gap: 6px;
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
     label {
       font-size: 12px;
       font-weight: 700;
@@ -511,6 +523,7 @@
       font-size: 14px;
       outline: none;
     }
+
     .input:focus {
       border-color: var(--accent);
     }
@@ -523,10 +536,12 @@
       font-weight: 600;
       display: none;
     }
+
     .status-success {
       background-color: rgba(46, 204, 113, 0.15);
       color: #2ecc71;
     }
+
     .status-error {
       background-color: rgba(231, 76, 60, 0.15);
       color: #e74c3c;
@@ -552,6 +567,7 @@
       padding: 10px;
       background-color: var(--bg);
     }
+
     .script-details summary {
       font-size: 13px;
       font-weight: 700;
@@ -564,17 +580,19 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
-      margin-top: 8px;
+      margin-top: 4px;
     }
+
     .guide-step h4 {
       font-size: 13px;
       color: var(--accent);
       margin-bottom: 4px;
     }
+
     .guide-step p {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.5;
     }
 
     .empty-state {
@@ -584,15 +602,14 @@
       color: var(--muted);
     }
   </style>
-</head>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
-
   <!-- Sticky Top Bar -->
   <header>
     <div class="header-container">
-      <h1>Food &amp; Social Vault <span class="sync-dot" id="syncIndicatorDot"></span></h1>
+      <h1>Food &amp; Social Vault <span class="sync-dot" id="syncIndicatorDot" title="Google Drive Sync Status"></span></h1>
       <div class="topbar-actions">
-        <button type="button" class="btn btn-header" id="themeToggleBtn">Dark Mode</button>
+        <button type="button" class="btn btn-header" id="themeToggleBtn">Light Mode</button>
         <button type="button" class="btn btn-header" id="openBackupBtn">Google Drive / Backup</button>
         <button type="button" class="btn btn-header" id="openGuideBtn">iPhone Shortcut</button>
       </div>
@@ -605,31 +622,21 @@
       <!-- Search Input -->
       <div class="search-wrapper">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchBar" class="search-input" placeholder="Search by name, area, keyword...">
+        <input type="text" id="searchBar" class="search-input" placeholder="Search by name, location, keyword...">
       </div>
 
       <!-- Categories Filter Pills -->
-      <div class="pills-container" id="categoryPills">
-        <!-- Generated dynamically -->
-      </div>
+      <div class="pills-container" id="categoryPills"></div>
 
-      <!-- Dynamic State Sub-filters -->
-      <div id="stateFilterRow" style="display: none;">
-        <div class="sub-filter-title">States</div>
-        <div class="pills-container" id="statePills"></div>
-      </div>
-
-      <!-- Dynamic Area Sub-filters -->
-      <div id="areaFilterRow" style="display: none;">
-        <div class="sub-filter-title">Areas</div>
-        <div class="pills-container" id="areaPills"></div>
+      <!-- Combined Location Sub-filter -->
+      <div id="locationFilterRow" style="display: none;">
+        <div class="sub-filter-title">Location (State / Area / Town)</div>
+        <div class="pills-container" id="locationPills"></div>
       </div>
     </div>
 
     <!-- Cards Grid -->
-    <div class="grid" id="spotsGrid">
-      <!-- Generated dynamically -->
-    </div>
+    <div class="grid" id="spotsGrid"></div>
   </main>
 
   <!-- Floating Add Button -->
@@ -640,7 +647,7 @@
     </svg>
   </button>
 
-  <!-- Add / Edit Item Modal -->
+  <!-- Add / Edit Item Modal (Exact Order: Category -> Title -> Location -> URL, No Photos) -->
   <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
     <div class="modal">
       <form id="itemForm">
@@ -653,43 +660,24 @@
           <div class="status-box status-error" id="formError"></div>
 
           <div class="form-field">
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory" class="input" required></select>
+          </div>
+
+          <div class="form-field">
             <label for="itemTitle">Title / Spot Name</label>
             <input type="text" id="itemTitle" class="input" required placeholder="e.g. Nasi Lemak Royale Putrajaya">
           </div>
 
           <div class="form-field">
-            <label for="itemUrl">Social URL (TikTok, Threads, Web...)</label>
-            <input type="url" id="itemUrl" class="input" placeholder="https://...">
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="itemCategory">Category</label>
-              <select id="itemCategory" class="input" required>
-                <!-- Generated dynamically -->
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="itemState">State (optional)</label>
-              <input type="text" id="itemState" class="input" placeholder="e.g. Selangor, Perak">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="itemArea">Area / Town (optional)</label>
-              <input type="text" id="itemArea" class="input" list="areaSuggestions" placeholder="e.g. Seri Kembangan, Dengkil, Manjung">
-              <datalist id="areaSuggestions"></datalist>
-            </div>
-            <div class="form-field">
-              <label for="itemPhoto">Cover Photo URL (optional)</label>
-              <input type="text" id="itemPhoto" class="input" placeholder="Paste image URL or upload below">
-            </div>
+            <label for="itemLocation">Location (State / Area / Town)</label>
+            <input type="text" id="itemLocation" class="input" list="locationSuggestions" placeholder="e.g. Seri Kembangan, Selangor or Putrajaya">
+            <datalist id="locationSuggestions"></datalist>
           </div>
 
           <div class="form-field">
-            <label for="itemPhotoFile">Or Pick Screenshot / Photo from Device</label>
-            <input type="file" id="itemPhotoFile" class="input" accept="image/*">
+            <label for="itemUrl">Social / Web Link URL</label>
+            <input type="url" id="itemUrl" class="input" placeholder="Paste TikTok, Threads, or web link">
           </div>
         </div>
         <div class="modal-footer">
@@ -724,7 +712,7 @@
   <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
     <div class="modal" style="max-width: 550px;">
       <div class="modal-header">
-        <h2 id="backupModalTitle" style="font-size: 18px;">Google Drive Backup &amp; Sync</h2>
+        <h2 id="backupModalTitle" style="font-size: 18px;">Google Drive Sync &amp; Backup</h2>
         <button type="button" class="btn btn-secondary btn-sm" id="closeBackupBtn">Close</button>
       </div>
       <div class="modal-body">
@@ -732,20 +720,20 @@
 
         <div class="form-field">
           <label for="gasUrlInput">Google Apps Script Web App URL</label>
-          <input type="url" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec">
-          <p style="font-size: 11px; color:var(--muted); margin-top: 4px;">Provides fully automatic background synchronization on startup &amp; hosts base64 images from your iPhone Shortcut.</p>
+          <input type="url" id="gasUrlInput" class="input" placeholder="Paste your Google Apps Script /exec URL">
+          <p style="font-size: 11px; color: var(--muted); margin-top: 4px;">Automatically syncs with your Google Drive backup on page load and whenever you save, edit, or delete a link.</p>
         </div>
 
         <div class="action-row" style="display: flex; gap: 8px;">
-          <button type="button" class="btn btn-primary" style="flex:1;" id="saveToGdBtn">Backup to Google Drive</button>
-          <button type="button" class="btn btn-secondary" style="flex:1;" id="loadFromGdBtn">Load from Google Drive</button>
+          <button type="button" class="btn btn-primary" style="flex: 1;" id="saveToGdBtn">Backup to Google Drive</button>
+          <button type="button" class="btn btn-secondary" style="flex: 1;" id="loadFromGdBtn">Load from Google Drive</button>
         </div>
 
         <hr style="border: 0; border-top: 1px solid var(--border); margin: 8px 0;">
 
         <div class="form-field">
           <label>Manual JSON Clipboard Backup</label>
-          <p style="font-size: 11px; color:var(--muted); margin-bottom: 6px;">Manually copy/paste your entire database if you prefer not to configure Google Drive.</p>
+          <p style="font-size: 11px; color: var(--muted); margin-bottom: 6px;">Manually copy or restore your entire database JSON.</p>
           <div style="display: flex; gap: 8px;">
             <button type="button" class="btn btn-secondary btn-sm" id="copyJsonBtn">Copy Database JSON</button>
             <button type="button" class="btn btn-secondary btn-sm" id="restoreJsonBtn">Restore from Clipboard</button>
@@ -753,7 +741,7 @@
         </div>
 
         <details class="script-details">
-          <summary>View Google Apps Script Code (Save + Load + Auto-Screenshot Upload)</summary>
+          <summary>View Google Apps Script Code (Save + Load)</summary>
           <p style="margin-top: 6px; font-size: 12px; color: var(--muted);">Create a Google Apps Script file, paste this code, and deploy as a Web App (Access: Anyone):</p>
           <code class="code-snippet" id="gasCodeSnippet">function getBackupFile_() {
   var folderName = "Food Hunting Backups";
@@ -764,11 +752,6 @@
   return { folder: folder, file: files.hasNext() ? files.next() : null, fileName: fileName };
 }
 
-function getPhotosFolder_(parentFolder) {
-  var subs = parentFolder.getFoldersByName("Photos");
-  return subs.hasNext() ? subs.next() : parentFolder.createFolder("Photos");
-}
-
 function doGet() {
   var info = getBackupFile_();
   var content = info.file ? info.file.getBlob().getDataAsString() : "[]";
@@ -777,27 +760,7 @@ function doGet() {
 
 function doPost(e) {
   var info = getBackupFile_();
-  var raw = e.postData ? e.postData.contents : "";
-  try {
-    var payload = JSON.parse(raw);
-    if (payload && payload.action === "uploadPhoto" && payload.imageBase64) {
-      var cleanB64 = String(payload.imageBase64).replace(/^data:image\/\w+;base64,/, "");
-      var bytes = Utilities.base64Decode(cleanB64);
-      var name = payload.fileName || ("spot-" + Date.now() + ".jpg");
-      var blob = Utilities.newBlob(bytes, "image/jpeg", name);
-      var photosFolder = getPhotosFolder_(info.folder);
-      var imgFile = photosFolder.createFile(blob);
-      imgFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-      var directPhotoUrl = "https://drive.google.com/uc?export=view&id=" + imgFile.getId();
-      return ContentService.createTextOutput(JSON.stringify({
-        status: "ok",
-        fileId: imgFile.getId(),
-        photoUrl: directPhotoUrl
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-  } catch (err) {}
-
-  var content = raw || "[]";
+  var content = e.postData ? e.postData.contents : "[]";
   if (info.file) {
     info.file.setContent(content);
   } else {
@@ -814,42 +777,34 @@ function doPost(e) {
     </div>
   </div>
 
-  <!-- iPhone Shortcut Guide Modal -->
+  <!-- iPhone Shortcut Guide Modal (Fast, No Photos, Category -> Title -> Location -> URL) -->
   <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="guideModalTitle">iPhone Auto-Screenshot Automation (Google Drive)</h2>
+        <h2 id="guideModalTitle" style="font-size: 18px;">iPhone Shortcut Automation</h2>
         <button type="button" class="btn btn-secondary btn-sm" id="closeGuideBtn">Close</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0; font-size:14px; color:var(--muted);">
-          Works 100% reliably for <strong>Threads, TikTok, Instagram, and Safari</strong> — your Shortcut automatically takes a screenshot, uploads it to your Google Drive <strong>Photos</strong> folder via Google Apps Script, and saves the card.
+        <p style="margin: 0; font-size: 13px; color: var(--muted);">
+          Fast, photo-free Share Sheet automation for <strong>Threads, TikTok, Instagram, and Safari</strong>. Pick a category, enter the title &amp; location, and save straight into your vault.
         </p>
 
         <div class="guide-step">
-          <h4>1. Deploy Google Apps Script</h4>
-          <p>Open <strong>Google Drive / Backup</strong>, copy the Apps Script (includes <code>uploadPhoto</code>), deploy as a Web App (<strong>Access: Anyone</strong>), and paste your `/exec` URL in this app's backup settings.</p>
+          <h4>1. Enable Share Sheet</h4>
+          <p>Open <strong>Shortcuts</strong> &rarr; tap <strong>+</strong> &rarr; name it <strong>Save Spot</strong> &rarr; tap <strong>(i)</strong> &rarr; turn on <strong>Show in Share Sheet</strong> (URLs &amp; Text).</p>
         </div>
 
         <div class="guide-step">
-          <h4>2. Build the Shortcut</h4>
-          <p>Open <strong>Shortcuts</strong> &rarr; tap <strong>+</strong> &rarr; tap <strong>(i)</strong> &rarr; turn on <strong>Show in Share Sheet</strong> (URLs &amp; Text).</p>
-        </div>
-
-        <div class="guide-step">
-          <h4>3. Configure Action Blocks</h4>
+          <h4>2. Configure Action Blocks (Exact Order)</h4>
           <p>
-            <strong>1. Wait 1 second</strong> (Gives share menu time to disappear)<br>
-            <strong>2. Get URLs from Input</strong><br>
-            <strong>3. Take Screenshot</strong> &rarr; <strong>Resize Image</strong> (Width: 800) &rarr; <strong>Convert Image</strong> (to JPEG) &rarr; <strong>Base64 Encode</strong> (No Line Breaks).<br>
-            <strong>4. Get Contents of URL:</strong> POST to your `/exec` URL with JSON body:<br>
-            &bull; <code>action</code> = <code>uploadPhoto</code><br>
-            &bull; <code>imageBase64</code> = <em>[Base64 Encoded Image]</em><br>
-            <strong>5. Get Value for `photoUrl`</strong> from Contents of URL &rarr; <strong>URL Encode</strong>.<br>
-            <strong>6. Choose from Menu:</strong> <code>Food Hunting</code>, <code>Cooking</code>, <code>Prep</code> (Ask for Name &amp; URL Encode inside menu branches).<br>
-            <strong>7. Open URL:</strong><br>
-            <code>[Your GitHub Pages URL]?add=1&amp;url=[Encoded URL]&amp;title=[Encoded Title]&amp;category=[Chosen Category]&amp;photo=[Encoded photoUrl]</code>
+            <strong>1. Get URLs from Input:</strong> Get URLs from <em>Shortcut Input</em> &rarr; <strong>URL Encode</strong>.<br>
+            <strong>2. Choose from Menu:</strong> Prompt <em>"Select Category"</em> with options: <code>Food Hunting</code>, <code>Cooking</code>, <code>Prep</code>.<br>
+            <strong>3. Inside each Menu branch, add:</strong><br>
+            &nbsp;&nbsp;&bull; <strong>Ask for Input (Text):</strong> <em>"Title / Spot Name?"</em> &rarr; <strong>URL Encode</strong>.<br>
+            &nbsp;&nbsp;&bull; <strong>Ask for Input (Text):</strong> <em>"Location (State / Area / Town)?"</em> &rarr; <strong>URL Encode</strong>.<br>
+            &nbsp;&nbsp;&bull; <strong>Open URL</strong> (no spaces!):
           </p>
+          <code class="code-snippet">[Your GitHub Pages URL]?add=1&amp;url=[Encoded Social URL]&amp;category=Food%20Hunting&amp;title=[Encoded Title]&amp;location=[Encoded Location]</code>
         </div>
       </div>
       <div class="modal-footer">
@@ -859,50 +814,49 @@ function doPost(e) {
   </div>
 
   <script>
-    // Initial 25 Preloaded Culinary Food Hunting Spots
+    // Initial 25 Preloaded Culinary Food Hunting Spots (Combined Location)
     const INITIAL_SPOTS = [
-      { id: "1", title: "Nasi Kandar Ali Maju", url: "https://www.tiktok.com", category: "Food Hunting", state: "Putrajaya", area: "Putrajaya", photo: "" },
-      { id: "2", title: "Mee Tarik Warisan", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Seri Kembangan", photo: "" },
-      { id: "3", title: "Nasi Ayam Gemas", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Serdang", photo: "" },
-      { id: "4", title: "Sitiawan Kampung Koh Wet Mee", url: "https://www.tiktok.com", category: "Food Hunting", state: "Perak", area: "Sitiawan", photo: "" },
-      { id: "5", title: "Manjung Seafood Restaurant", url: "https://www.threads.net", category: "Food Hunting", state: "Perak", area: "Manjung", photo: "" },
-      { id: "6", title: "Bangi Kopitiam Special", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Bangi", photo: "" },
-      { id: "7", title: "Kota Warisan Tomyam", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Kota Warisan", photo: "" },
-      { id: "8", title: "Semenyih Fish Head Noodle", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Semenyih", photo: "" },
-      { id: "9", title: "Cyberjaya Arabian Kabsa", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Cyberjaya", photo: "" },
-      { id: "10", title: "Kajang Satay Haji Samuri", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Kajang", photo: "" },
-      { id: "11", title: "Dengkil Kah Heong Pau", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Dengkil", photo: "" },
-      { id: "12", title: "Putrajaya Souq Cafe Food Court", url: "https://www.tiktok.com", category: "Food Hunting", state: "Putrajaya", area: "Putrajaya", photo: "" },
-      { id: "13", title: "Restoran Lan Kedah Seri Kembangan", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Seri Kembangan", photo: "" },
-      { id: "14", title: "Sitiawan Sweet Potato Balls", url: "https://www.tiktok.com", category: "Food Hunting", state: "Perak", area: "Sitiawan", photo: "" },
-      { id: "15", title: "Bangi Sentral Cheese Naan", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Bangi", photo: "" },
-      { id: "16", title: "Semenyih Naan & Tandoori", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Semenyih", photo: "" },
-      { id: "17", title: "Cyberjaya Shell Out", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Cyberjaya", photo: "" },
-      { id: "18", title: "Kajang Sup Power", url: "https://www.threads.net", category: "Food Hunting", state: "Selangor", area: "Kajang", photo: "" },
-      { id: "19", title: "Dengkil Claypot Briyani", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Dengkil", photo: "" },
-      { id: "20", title: "Serdang Paper Wrapped Chicken", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Serdang", photo: "" },
-      { id: "21", title: "Putrajaya Ayer 8 Grill", url: "https://www.threads.net", category: "Food Hunting", state: "Putrajaya", area: "Putrajaya", photo: "" },
-      { id: "22", title: "Kota Warisan Dim Sum", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Kota Warisan", photo: "" },
-      { id: "23", title: "Sitiawan Red Wine Noodle", url: "https://www.threads.net", category: "Food Hunting", state: "Perak", area: "Sitiawan", photo: "" },
-      { id: "24", title: "Bangi Lamb Shank Briyani", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Bangi", photo: "" },
-      { id: "25", title: "Cyberjaya Healthy Salad Bowl", url: "https://www.tiktok.com", category: "Food Hunting", state: "Selangor", area: "Cyberjaya", photo: "" }
+      { id: "1", title: "Nasi Kandar Ali Maju", url: "https://www.tiktok.com", category: "Food Hunting", location: "Putrajaya" },
+      { id: "2", title: "Mee Tarik Warisan", url: "https://www.tiktok.com", category: "Food Hunting", location: "Seri Kembangan, Selangor" },
+      { id: "3", title: "Nasi Ayam Gemas", url: "https://www.tiktok.com", category: "Food Hunting", location: "Serdang, Selangor" },
+      { id: "4", title: "Sitiawan Kampung Koh Wet Mee", url: "https://www.tiktok.com", category: "Food Hunting", location: "Sitiawan, Perak" },
+      { id: "5", title: "Manjung Seafood Restaurant", url: "https://www.threads.net", category: "Food Hunting", location: "Manjung, Perak" },
+      { id: "6", title: "Bangi Kopitiam Special", url: "https://www.tiktok.com", category: "Food Hunting", location: "Bangi, Selangor" },
+      { id: "7", title: "Kota Warisan Tomyam", url: "https://www.tiktok.com", category: "Food Hunting", location: "Kota Warisan, Selangor" },
+      { id: "8", title: "Semenyih Fish Head Noodle", url: "https://www.threads.net", category: "Food Hunting", location: "Semenyih, Selangor" },
+      { id: "9", title: "Cyberjaya Arabian Kabsa", url: "https://www.tiktok.com", category: "Food Hunting", location: "Cyberjaya, Selangor" },
+      { id: "10", title: "Kajang Satay Haji Samuri", url: "https://www.tiktok.com", category: "Food Hunting", location: "Kajang, Selangor" },
+      { id: "11", title: "Dengkil Kah Heong Pau", url: "https://www.threads.net", category: "Food Hunting", location: "Dengkil, Selangor" },
+      { id: "12", title: "Putrajaya Souq Cafe Food Court", url: "https://www.tiktok.com", category: "Food Hunting", location: "Putrajaya" },
+      { id: "13", title: "Restoran Lan Kedah Seri Kembangan", url: "https://www.tiktok.com", category: "Food Hunting", location: "Seri Kembangan, Selangor" },
+      { id: "14", title: "Sitiawan Sweet Potato Balls", url: "https://www.tiktok.com", category: "Food Hunting", location: "Sitiawan, Perak" },
+      { id: "15", title: "Bangi Sentral Cheese Naan", url: "https://www.threads.net", category: "Food Hunting", location: "Bangi, Selangor" },
+      { id: "16", title: "Semenyih Naan & Tandoori", url: "https://www.tiktok.com", category: "Food Hunting", location: "Semenyih, Selangor" },
+      { id: "17", title: "Cyberjaya Shell Out", url: "https://www.tiktok.com", category: "Food Hunting", location: "Cyberjaya, Selangor" },
+      { id: "18", title: "Kajang Sup Power", url: "https://www.threads.net", category: "Food Hunting", location: "Kajang, Selangor" },
+      { id: "19", title: "Dengkil Claypot Briyani", url: "https://www.tiktok.com", category: "Food Hunting", location: "Dengkil, Selangor" },
+      { id: "20", title: "Serdang Paper Wrapped Chicken", url: "https://www.tiktok.com", category: "Food Hunting", location: "Serdang, Selangor" },
+      { id: "21", title: "Putrajaya Ayer 8 Grill", url: "https://www.threads.net", category: "Food Hunting", location: "Putrajaya" },
+      { id: "22", title: "Kota Warisan Dim Sum", url: "https://www.tiktok.com", category: "Food Hunting", location: "Kota Warisan, Selangor" },
+      { id: "23", title: "Sitiawan Red Wine Noodle", url: "https://www.threads.net", category: "Food Hunting", location: "Sitiawan, Perak" },
+      { id: "24", title: "Bangi Lamb Shank Briyani", url: "https://www.tiktok.com", category: "Food Hunting", location: "Bangi, Selangor" },
+      { id: "25", title: "Cyberjaya Healthy Salad Bowl", url: "https://www.tiktok.com", category: "Food Hunting", location: "Cyberjaya, Selangor" }
     ];
 
     const MALAY_LOCATIONS = [
-      { area: "Putrajaya", state: "Putrajaya" },
-      { area: "Seri Kembangan", state: "Selangor" },
-      { area: "Serdang", state: "Selangor" },
-      { area: "Sitiawan", state: "Perak" },
-      { area: "Manjung", state: "Perak" },
-      { area: "Bangi", state: "Selangor" },
-      { area: "Kota Warisan", state: "Selangor" },
-      { area: "Semenyih", state: "Selangor" },
-      { area: "Cyberjaya", state: "Selangor" },
-      { area: "Kajang", state: "Selangor" },
-      { area: "Dengkil", state: "Selangor" }
+      { key: "putrajaya", label: "Putrajaya" },
+      { key: "seri kembangan", label: "Seri Kembangan, Selangor" },
+      { key: "serdang", label: "Serdang, Selangor" },
+      { key: "sitiawan", label: "Sitiawan, Perak" },
+      { key: "manjung", label: "Manjung, Perak" },
+      { key: "bangi", label: "Bangi, Selangor" },
+      { key: "kota warisan", label: "Kota Warisan, Selangor" },
+      { key: "semenyih", label: "Semenyih, Selangor" },
+      { key: "cyberjaya", label: "Cyberjaya, Selangor" },
+      { key: "kajang", label: "Kajang, Selangor" },
+      { key: "dengkil", label: "Dengkil, Selangor" }
     ];
 
-    // State Management
     let state = {
       items: [],
       categories: ["Food Hunting", "Cooking", "Prep"],
@@ -911,10 +865,8 @@ function doPost(e) {
     };
 
     let selectedCategory = "All";
-    let selectedState = "All";
-    let selectedArea = "All";
+    let selectedLocation = "All";
 
-    // Dynamic Fallback Cover Banners Config
     const COVER_THEMES = [
       { emoji: "🍜", bg: "linear-gradient(135deg, #2c1a11 0%, #d35400 100%)" },
       { emoji: "🥘", bg: "linear-gradient(135deg, #24140e 0%, #c0392b 100%)" },
@@ -925,22 +877,40 @@ function doPost(e) {
     ];
 
     function getCoverTheme(id) {
-      const idx = Math.abs(parseInt(id) || 0) % COVER_THEMES.length;
+      const idx = Math.abs(parseInt(id, 10) || 0) % COVER_THEMES.length;
       return COVER_THEMES[idx];
     }
 
-    // Initialize State
-    function loadState() {
-      const saved = localStorage.getItem("food_hunting_state");
-      if (saved) {
-        try {
-          state = JSON.parse(saved);
-        } catch (_) {
-          initDefaultState();
-        }
-      } else {
-        initDefaultState();
+    function normalizeItem(item) {
+      let location = (item.location || "").trim();
+      if (!location) {
+        const parts = [item.area, item.state].map(s => (s || "").trim()).filter(Boolean);
+        location = [...new Set(parts)].join(", ");
       }
+      return {
+        id: String(item.id || Date.now()),
+        title: (item.title || "Untitled Spot").trim(),
+        url: (item.url || "").trim(),
+        category: (item.category || "Food Hunting").trim(),
+        location
+      };
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("food_hunting_state");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.items = Array.isArray(parsed.items) ? parsed.items.map(normalizeItem) : [...INITIAL_SPOTS];
+          state.categories = Array.isArray(parsed.categories) && parsed.categories.length
+            ? parsed.categories
+            : ["Food Hunting", "Cooking", "Prep"];
+          state.gasUrl = parsed.gasUrl || "";
+          state.theme = parsed.theme || "dark";
+          return;
+        }
+      } catch (_) {}
+      initDefaultState();
     }
 
     function initDefaultState() {
@@ -952,18 +922,17 @@ function doPost(e) {
     }
 
     function saveState() {
-      localStorage.setItem("food_hunting_state", JSON.stringify(state));
+      try {
+        localStorage.setItem("food_hunting_state", JSON.stringify(state));
+      } catch (_) {}
     }
 
     // Automatic Background Sync on Startup
     async function initData() {
       loadState();
       initTheme();
-
-      // Setup Backup Modal URL Input
       document.getElementById("gasUrlInput").value = state.gasUrl || "";
 
-      // Trigger Background Auto-Sync if Google Drive is configured
       if (state.gasUrl) {
         updateSyncDot("syncing");
         try {
@@ -971,11 +940,11 @@ function doPost(e) {
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data) && data.length > 0) {
-              state.items = data;
+              state.items = data.map(normalizeItem);
               saveState();
               updateSyncDot("success");
             } else if (data.items && Array.isArray(data.items)) {
-              state.items = data.items;
+              state.items = data.items.map(normalizeItem);
               if (data.categories) state.categories = data.categories;
               saveState();
               updateSyncDot("success");
@@ -986,7 +955,6 @@ function doPost(e) {
             updateSyncDot("error");
           }
         } catch (err) {
-          console.warn("Background startup sync failed:", err);
           updateSyncDot("error");
         }
       } else {
@@ -997,7 +965,6 @@ function doPost(e) {
       handleIncomingShortcutParams();
     }
 
-    // Set Header Sync Dot Status
     function updateSyncDot(status) {
       const dot = document.getElementById("syncIndicatorDot");
       dot.className = "sync-dot";
@@ -1024,16 +991,13 @@ function doPost(e) {
       saveState();
     });
 
-    // Auto-Location Detection from Text
     function detectLocationFromText(text) {
-      if (!text) return { area: "", state: "" };
+      if (!text) return "";
       const lower = text.toLowerCase();
       for (const loc of MALAY_LOCATIONS) {
-        if (lower.includes(loc.area.toLowerCase())) {
-          return loc;
-        }
+        if (lower.includes(loc.key)) return loc.label;
       }
-      return { area: "", state: "" };
+      return "";
     }
 
     function detectPlatform(url) {
@@ -1046,198 +1010,149 @@ function doPost(e) {
       return "Web";
     }
 
-    // Google Drive Sync Engine
     async function syncToGoogleDriveSilent() {
       if (!state.gasUrl) return;
       updateSyncDot("syncing");
       try {
-        const res = await fetch(state.gasUrl, {
+        await fetch(state.gasUrl, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(state.items)
+          body: JSON.stringify({ categories: state.categories, items: state.items })
         });
         updateSyncDot("success");
-      } catch (err) {
+      } catch (_) {
         updateSyncDot("error");
       }
     }
 
-    // Web-App URL Parameter Intake (iPhone Share Sheet Automation)
+    // iPhone Share Sheet URL Intake (?add=1&url=about:invalid#zPythonSafez
     function handleIncomingShortcutParams() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("add") === "1") {
-        const url = params.get("url") || "";
-        const rawTitle = params.get("title") || "";
-        const rawCat = params.get("category") || "Food Hunting";
-        const rawArea = params.get("area") || "";
-        const photo = params.get("photo") || "";
+        const url = (params.get("url") || "").trim();
+        const rawCat = (params.get("category") || "Food Hunting").trim();
+        const rawTitle = (params.get("title") || "").trim();
+        let rawLocation = (params.get("location") || "").trim();
 
-        const detected = detectLocationFromText(`${rawTitle} ${rawArea}`);
+        if (!rawLocation) {
+          const legacyParts = [params.get("area"), params.get("state")].map(s => (s || "").trim()).filter(Boolean);
+          rawLocation = [...new Set(legacyParts)].join(", ");
+        }
+
+        if (!state.categories.includes(rawCat)) {
+          state.categories.push(rawCat);
+        }
+
         const platform = detectPlatform(url);
         const title = rawTitle || `[${platform}] Saved Link`;
-        const newId = String(Date.now());
+        const location = rawLocation || detectLocationFromText(title);
 
         state.items.unshift({
-          id: newId,
+          id: String(Date.now()),
           title,
           category: rawCat,
-          state: params.get("state") || detected.state,
-          area: rawArea || detected.area,
-          photo,
+          location,
           url
         });
 
         saveState();
         syncToGoogleDriveSilent();
         selectedCategory = rawCat;
+        selectedLocation = "All";
         render();
 
-        // Clean URL parameters so page refreshes don't create duplicate cards
-        window.history.replaceState({}, document.title, window.location.pathname);
+        try {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (_) {}
       }
     }
 
-    // Dynamic rendering of cards and lists
     function render() {
       renderCategoryPills();
-      renderSubFilters();
+      renderLocationFilter();
       renderGrid();
       populateCategorySelects();
-      populateAreaSuggestions();
+      populateLocationSuggestions();
     }
 
     function renderCategoryPills() {
       const container = document.getElementById("categoryPills");
       container.innerHTML = "";
 
-      // Add "All" pill
       const allPill = document.createElement("div");
       allPill.className = `pill ${selectedCategory === "All" ? "active" : ""}`;
       allPill.textContent = "All Categories";
       allPill.addEventListener("click", () => {
         selectedCategory = "All";
-        selectedState = "All";
-        selectedArea = "All";
+        selectedLocation = "All";
         render();
       });
       container.appendChild(allPill);
 
-      // Add existing categories
       state.categories.forEach(cat => {
         const pill = document.createElement("div");
         pill.className = `pill ${selectedCategory === cat ? "active" : ""}`;
         pill.textContent = cat;
         pill.addEventListener("click", () => {
           selectedCategory = cat;
-          selectedState = "All";
-          selectedArea = "All";
+          selectedLocation = "All";
           render();
         });
         container.appendChild(pill);
       });
 
-      // Add Category button
       const addPill = document.createElement("div");
       addPill.className = "pill pill-add";
       addPill.textContent = "+ Category";
-      addPill.addEventListener("click", () => {
-        openModal("categoryModal");
-      });
+      addPill.addEventListener("click", () => openModal("categoryModal"));
       container.appendChild(addPill);
     }
 
-    function renderSubFilters() {
-      const stateRow = document.getElementById("stateFilterRow");
-      const areaRow = document.getElementById("areaFilterRow");
+    function renderLocationFilter() {
+      const row = document.getElementById("locationFilterRow");
+      const container = document.getElementById("locationPills");
+      const scopedItems = selectedCategory === "All"
+        ? state.items
+        : state.items.filter(i => i.category === selectedCategory);
 
-      // We only show State and Area sub-filters under the "Food Hunting" category
-      if (selectedCategory !== "Food Hunting") {
-        stateRow.style.display = "none";
-        areaRow.style.display = "none";
+      const locSet = new Set(["All"]);
+      scopedItems.forEach(i => {
+        if (i.location) locSet.add(i.location);
+      });
+
+      const locations = Array.from(locSet);
+      if (locations.length <= 1) {
+        row.style.display = "none";
         return;
       }
 
-      const foodItems = state.items.filter(i => i.category === "Food Hunting");
-
-      // Extract unique states and areas
-      const statesSet = new Set(["All"]);
-      const areasSet = new Set(["All"]);
-
-      foodItems.forEach(i => {
-        if (i.state) statesSet.add(i.state);
-        if (i.area) areasSet.add(i.area);
-      });
-
-      const states = Array.from(statesSet);
-      const areas = Array.from(areasSet);
-
-      // Render States
-      const stateContainer = document.getElementById("statePills");
-      stateContainer.innerHTML = "";
-      states.forEach(st => {
+      row.style.display = "block";
+      container.innerHTML = "";
+      locations.forEach(loc => {
         const pill = document.createElement("div");
-        pill.className = `pill ${selectedState === st ? "active" : ""}`;
-        pill.textContent = st;
+        pill.className = `pill ${selectedLocation === loc ? "active" : ""}`;
+        pill.textContent = loc === "All" ? "All Locations" : loc;
         pill.addEventListener("click", () => {
-          selectedState = st;
-          selectedArea = "All"; // Reset area selection on state change
+          selectedLocation = loc;
           render();
         });
-        stateContainer.appendChild(pill);
+        container.appendChild(pill);
       });
-      stateRow.style.display = states.length > 1 ? "block" : "none";
-
-      // Render Areas (filtered by selected State)
-      const filteredAreasSet = new Set(["All"]);
-      foodItems.forEach(i => {
-        if (selectedState === "All" || i.state === selectedState) {
-          if (i.area) filteredAreasSet.add(i.area);
-        }
-      });
-      const filteredAreas = Array.from(filteredAreasSet);
-
-      const areaContainer = document.getElementById("areaPills");
-      areaContainer.innerHTML = "";
-      filteredAreas.forEach(ar => {
-        const pill = document.createElement("div");
-        pill.className = `pill ${selectedArea === ar ? "active" : ""}`;
-        pill.textContent = ar;
-        pill.addEventListener("click", () => {
-          selectedArea = ar;
-          render();
-        });
-        areaContainer.appendChild(pill);
-      });
-      areaRow.style.display = filteredAreas.length > 1 ? "block" : "none";
     }
 
     function renderGrid() {
       const grid = document.getElementById("spotsGrid");
       grid.innerHTML = "";
-
       const query = document.getElementById("searchBar").value.toLowerCase().trim();
 
-      // Core filtering sequence
       const filtered = state.items.filter(item => {
-        // 1. Category Filter
         if (selectedCategory !== "All" && item.category !== selectedCategory) return false;
-
-        // 2. Sub-filters (for Food Hunting only)
-        if (selectedCategory === "Food Hunting") {
-          if (selectedState !== "All" && item.state !== selectedState) return false;
-          if (selectedArea !== "All" && item.area !== selectedArea) return false;
-        }
-
-        // 3. Search Bar Query
+        if (selectedLocation !== "All" && item.location !== selectedLocation) return false;
         if (query) {
-          const matchTitle = item.title.toLowerCase().includes(query);
-          const matchArea = (item.area || "").toLowerCase().includes(query);
-          const matchState = (item.state || "").toLowerCase().includes(query);
-          const matchCat = (item.category || "").toLowerCase().includes(query);
-          return matchTitle || matchArea || matchState || matchCat;
+          const hay = `${item.title} ${item.location || ""} ${item.category || ""} ${item.url || ""}`.toLowerCase();
+          return hay.includes(query);
         }
-
         return true;
       });
 
@@ -1249,48 +1164,28 @@ function doPost(e) {
       filtered.forEach(item => {
         const card = document.createElement("div");
         card.className = "card";
-
         const platform = detectPlatform(item.url);
         const cover = getCoverTheme(item.id);
 
-        // Build Badge HTML
-        let badgesHtml = `<span class="badge-pill">${item.category}</span>`;
+        let badgesHtml = `<div class="card-badges"><span class="badge-pill">${escapeHtml(item.category)}</span>`;
         if (platform !== "Manual") {
-          badgesHtml += `<span class="badge-pill badge-platform">${platform}</span>`;
+          badgesHtml += `<span class="badge-pill badge-platform">${escapeHtml(platform)}</span>`;
         }
+        badgesHtml += `</div>`;
 
-        // Card Cover Visual Layout
-        const coverArtHtml = `
+        const locationHtml = item.location
+          ? `<div class="card-location"><span>📍</span> ${escapeHtml(item.location)}</div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="card-media">
             <div class="card-cover-art" style="background: ${cover.bg};">
               <span class="card-cover-emoji" aria-hidden="true">${cover.emoji}</span>
               <div class="card-cover-headline">${escapeHtml(item.title)}</div>
-              <div class="card-cover-sub">${escapeHtml([item.area, item.state].filter(Boolean).join(' • ') || item.category)}</div>
+              <div class="card-cover-sub">${escapeHtml(item.location || item.category)}</div>
             </div>
-        `;
-
-        const mediaHtml = item.photo ? `
-          <div class="card-media">
-            ${coverArtHtml}
-            <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" loading="lazy" style="position:absolute;inset:0;z-index:1;" onerror="this.remove()">
             ${badgesHtml}
           </div>
-        ` : `
-          <div class="card-media">
-            ${coverArtHtml}
-            ${badgesHtml}
-          </div>
-        `;
-
-        // Card Location Tag
-        const locationText = [item.area, item.state].filter(Boolean).join(", ");
-        const locationHtml = locationText ? `
-          <div class="card-location">
-            <span>📍</span> ${escapeHtml(locationText)}
-          </div>
-        ` : "";
-
-        card.innerHTML = `
-          ${mediaHtml}
           <div class="card-content">
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
             ${locationHtml}
@@ -1298,11 +1193,11 @@ function doPost(e) {
             <div class="card-footer">
               <span class="chip">📁 ${escapeHtml(item.category)}</span>
               <div class="card-actions">
-                <button type="button" class="action-btn" onclick="editItem('${item.id}')" aria-label="Edit Card">✏️</button>
-                <button type="button" class="action-btn" onclick="deleteItem('${item.id}')" aria-label="Delete Card">🗑️</button>
+                <button type="button" class="action-btn" onclick="editItem('${escapeHtml(item.id)}')" aria-label="Edit Card">✏️</button>
+                <button type="button" class="action-btn" onclick="deleteItem('${escapeHtml(item.id)}')" aria-label="Delete Card">🗑️</button>
               </div>
             </div>
-            ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" class="btn btn-primary btn-go">GO</a>` : ""}
+            ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-go">GO</a>` : ""}
           </div>
         `;
         grid.appendChild(card);
@@ -1320,22 +1215,30 @@ function doPost(e) {
       });
     }
 
-    function populateAreaSuggestions() {
-      const datalist = document.getElementById("areaSuggestions");
+    function populateLocationSuggestions() {
+      const datalist = document.getElementById("locationSuggestions");
       datalist.innerHTML = "";
-      MALAY_LOCATIONS.forEach(loc => {
+      const uniqueLocs = [...new Set([
+        ...state.items.map(i => i.location).filter(Boolean),
+        ...MALAY_LOCATIONS.map(l => l.label)
+      ])].sort();
+      uniqueLocs.forEach(loc => {
         const opt = document.createElement("option");
-        opt.value = loc.area;
+        opt.value = loc;
         datalist.appendChild(opt);
       });
     }
 
     function escapeHtml(str) {
       if (!str) return "";
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    // Modal Control Engine
     function openModal(id) {
       document.getElementById(id).style.display = "flex";
     }
@@ -1349,54 +1252,29 @@ function doPost(e) {
       }
     }
 
-    // Compress and attach screenshot picked from on-device Camera Roll
-    document.getElementById("itemPhotoFile").addEventListener("change", e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 720;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          document.getElementById("itemPhoto").value = canvas.toDataURL("image/jpeg", 0.78);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
     // Save Spot Form Control
     document.getElementById("itemForm").addEventListener("submit", e => {
       e.preventDefault();
       const id = document.getElementById("editItemId").value;
-      const title = document.getElementById("itemTitle").value.trim();
-      const url = document.getElementById("itemUrl").value.trim();
       const category = document.getElementById("itemCategory").value.trim();
-      let st = document.getElementById("itemState").value.trim();
-      let area = document.getElementById("itemArea").value.trim();
-      const photo = document.getElementById("itemPhoto").value.trim();
+      const title = document.getElementById("itemTitle").value.trim();
+      let location = document.getElementById("itemLocation").value.trim();
+      const url = document.getElementById("itemUrl").value.trim();
 
       if (!title || !category) {
-        showStatus("formError", "Please enter a title and category.", true);
+        showStatus("formError", "Please enter a category and title.", true);
         return;
       }
 
-      if (!st && area) {
-        const loc = detectLocationFromText(area);
-        if (loc.state) st = loc.state;
+      if (!location) {
+        location = detectLocationFromText(title);
       }
 
       const savedId = id || String(Date.now());
       if (id) {
-        state.items = state.items.map(i => i.id === id ? { ...i, title, url, category, state: st, area, photo } : i);
+        state.items = state.items.map(i => i.id === id ? { ...i, category, title, location, url } : i);
       } else {
-        state.items.unshift({ id: savedId, title, url, category, state: st, area, photo });
+        state.items.unshift({ id: savedId, category, title, location, url });
       }
 
       saveState();
@@ -1405,33 +1283,25 @@ function doPost(e) {
       render();
     });
 
-    // Edit and Delete Actions
     window.editItem = function(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
-
       document.getElementById("editItemId").value = item.id;
-      document.getElementById("itemTitle").value = item.title;
-      document.getElementById("itemUrl").value = item.url || "";
       document.getElementById("itemCategory").value = item.category;
-      document.getElementById("itemState").value = item.state || "";
-      document.getElementById("itemArea").value = item.area || "";
-      document.getElementById("itemPhoto").value = item.photo || "";
-
+      document.getElementById("itemTitle").value = item.title;
+      document.getElementById("itemLocation").value = item.location || "";
+      document.getElementById("itemUrl").value = item.url || "";
       document.getElementById("itemModalTitle").textContent = "Edit Spot Details";
       openModal("itemModal");
     };
 
     window.deleteItem = function(id) {
-      if (confirm("Are you sure you want to delete this card?")) {
-        state.items = state.items.filter(i => i.id !== id);
-        saveState();
-        syncToGoogleDriveSilent();
-        render();
-      }
+      state.items = state.items.filter(i => i.id !== id);
+      saveState();
+      syncToGoogleDriveSilent();
+      render();
     };
 
-    // Category Creation
     document.getElementById("categoryForm").addEventListener("submit", e => {
       e.preventDefault();
       const name = document.getElementById("newCategoryName").value.trim();
@@ -1440,6 +1310,7 @@ function doPost(e) {
         saveState();
         syncToGoogleDriveSilent();
         selectedCategory = name;
+        selectedLocation = "All";
         closeModal("categoryModal");
         render();
       }
@@ -1454,20 +1325,19 @@ function doPost(e) {
       }
       state.gasUrl = url;
       saveState();
-
       showStatus("syncStatusBox", "Backing up to Google Drive...", false);
       updateSyncDot("syncing");
       try {
-        const res = await fetch(url, {
+        await fetch(url, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(state.items)
+          body: JSON.stringify({ categories: state.categories, items: state.items })
         });
-        showStatus("syncStatusBox", "Backup sent successfully! Check your Google Drive Folder.", false);
+        showStatus("syncStatusBox", "Backup sent successfully! Check your Google Drive folder.", false);
         updateSyncDot("success");
-      } catch (err) {
-        showStatus("syncStatusBox", "Network failure. Verify your script's CORS setup or permissions.", true);
+      } catch (_) {
+        showStatus("syncStatusBox", "Network failure. Verify your script deployment and permissions.", true);
         updateSyncDot("error");
       }
     });
@@ -1480,61 +1350,80 @@ function doPost(e) {
       }
       state.gasUrl = url;
       saveState();
-
       showStatus("syncStatusBox", "Fetching database backup...", false);
       updateSyncDot("syncing");
       try {
         const res = await fetch(url);
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data)) {
-            state.items = data;
+          const incoming = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : null);
+          if (incoming) {
+            state.items = incoming.map(normalizeItem);
+            if (Array.isArray(data.categories) && data.categories.length) {
+              state.categories = data.categories;
+            }
             saveState();
-            showStatus("syncStatusBox", `Successfully loaded ${data.length} cards from Google Drive!`, false);
+            showStatus("syncStatusBox", `Successfully loaded ${state.items.length} cards from Google Drive!`, false);
             updateSyncDot("success");
             render();
           } else {
-            showStatus("syncStatusBox", "Empty database or invalid response schema returned.", true);
+            showStatus("syncStatusBox", "Empty database or invalid response returned.", true);
             updateSyncDot("error");
           }
         } else {
-          showStatus("syncStatusBox", `HTTP Server returned error code: ${res.status}`, true);
+          showStatus("syncStatusBox", `Server returned error code: ${res.status}`, true);
           updateSyncDot("error");
         }
-      } catch (err) {
-        showStatus("syncStatusBox", "Load failed. Confirm that 'Anyone' has access to your Web App deployment.", true);
+      } catch (_) {
+        showStatus("syncStatusBox", "Load failed. Confirm 'Anyone' has access to your Web App deployment.", true);
         updateSyncDot("error");
       }
     });
 
     // Manual Clipboard Sync Controls
-    document.getElementById("copyJsonBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(JSON.stringify(state.items, null, 2));
-      alert("Database JSON copied to your clipboard!");
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify({ categories: state.categories, items: state.items }, null, 2));
+        showStatus("syncStatusBox", "Database JSON copied to your clipboard!", false);
+      } catch (_) {
+        showStatus("syncStatusBox", "Clipboard copy was blocked by the browser.", true);
+      }
     });
 
     document.getElementById("restoreJsonBtn").addEventListener("click", async () => {
       try {
         const text = await navigator.clipboard.readText();
         const parsed = JSON.parse(text);
-        if (Array.isArray(parsed)) {
-          state.items = parsed;
+        const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+        if (incoming) {
+          state.items = incoming.map(normalizeItem);
+          if (Array.isArray(parsed.categories) && parsed.categories.length) {
+            state.categories = parsed.categories;
+          }
           saveState();
+          syncToGoogleDriveSilent();
           render();
-          alert("Database successfully restored from clipboard JSON!");
+          showStatus("syncStatusBox", `Restored ${state.items.length} cards from clipboard JSON!`, false);
         } else {
-          alert("Invalid clipboard data: The text is not a structured array.");
+          showStatus("syncStatusBox", "Invalid clipboard data: expected a JSON array or backup object.", true);
         }
-      } catch (err) {
-        alert("Clipboard read access blocked or invalid JSON content.");
+      } catch (_) {
+        showStatus("syncStatusBox", "Clipboard read blocked or invalid JSON content.", true);
       }
     });
 
     // Event Wire-up for Modals
     document.getElementById("fabAddBtn").addEventListener("click", () => {
       document.getElementById("itemModalTitle").textContent = "Save New Spot";
+      if (selectedCategory !== "All") {
+        document.getElementById("itemCategory").value = selectedCategory;
+      }
+      if (selectedLocation !== "All") {
+        document.getElementById("itemLocation").value = selectedLocation;
+      }
       openModal("itemModal");
     });
+
     document.getElementById("closeItemModalBtn").addEventListener("click", () => closeModal("itemModal"));
     document.getElementById("closeCatModalBtn").addEventListener("click", () => closeModal("categoryModal"));
     document.getElementById("openBackupBtn").addEventListener("click", () => openModal("backupModal"));
@@ -1543,14 +1432,15 @@ function doPost(e) {
     document.getElementById("closeGuideBtn").addEventListener("click", () => closeModal("guideModal"));
     document.getElementById("doneGuideBtn").addEventListener("click", () => closeModal("guideModal"));
 
-    // Clipboard Copy helper for script details
-    document.getElementById("copyGasCodeBtn").addEventListener("click", () => {
-      const code = document.getElementById("gasCodeSnippet").textContent;
-      navigator.clipboard.writeText(code);
-      alert("Google Apps Script code copied!");
+    document.getElementById("copyGasCodeBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("gasCodeSnippet").textContent);
+        showStatus("syncStatusBox", "Google Apps Script code copied!", false);
+      } catch (_) {
+        showStatus("syncStatusBox", "Select and copy the Apps Script code manually.", true);
+      }
     });
 
-    // Search Box Listener
     document.getElementById("searchBar").addEventListener("input", renderGrid);
 
     function showStatus(elemId, message, isError) {
@@ -1560,7 +1450,6 @@ function doPost(e) {
       box.style.display = "block";
     }
 
-    // Launch Application
     window.addEventListener("DOMContentLoaded", initData);
   </script>
 </body>
